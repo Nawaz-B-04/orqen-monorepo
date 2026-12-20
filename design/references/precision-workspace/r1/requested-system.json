@@ -1,0 +1,41 @@
+{
+  "status": "draft-pending-rendered-review",
+  "source": "Owner's Precision Workspace brief",
+  "fonts": {
+    "interface": "IBM Plex Sans",
+    "technical": "IBM Plex Mono"
+  },
+  "typography": {
+    "default": {
+      "size": 13
+    },
+    "secondary": {
+      "size": 12
+    },
+    "nodeTitle": {
+      "size": 13,
+      "weight": 500
+    },
+    "panelHeading": {
+      "size": 13,
+      "weight": 600
+    }
+  },
+  "colors": {
+    "application": "#101112",
+    "canvas": "#131415",
+    "panel": "#171819",
+    "component": "#1C1D1F",
+    "text": "#E8E9EB",
+    "secondaryText": "#A1A5AB",
+    "accent": "#79D9B4"
+  },
+  "radiiRange": [
+    4,
+    8
+  ],
+  "spacingBase": 4,
+  "iconography": "Phosphor-style outlined",
+  "effects": "Minimal shadows; no glow, decorative gradients or glassmorphism",
+  "implementationApproval": false
+}

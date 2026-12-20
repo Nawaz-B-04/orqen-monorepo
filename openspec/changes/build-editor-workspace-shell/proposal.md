@@ -1,0 +1,23 @@
+# Proposal
+
+## Why
+The owner has approved Precision Workspace r3, but the application still renders the temporary starter page. A small workspace shell makes the approved design tangible while teaching layout, component composition and state ownership before introducing graph mechanics.
+
+## What Changes
+- Phase 1: replace the root starter view with a guest workspace shell using the approved r3 design, preserving page → feature container → components.
+- Render toolbar, flat categorized library, canvas area, inspector, execution dock and status bar. Use explicitly labeled sample graph/configuration/output as a visual specimen, not a running engine.
+- Add accessible panel toggles and execution collapse/expand; constrain scrolling and form widths. Keep narrow-window access usable without new mobile mockups or full mobile graph editing.
+- Establish the approved semantic CSS tokens and minimal reusable controls; propose self-hosted IBM Plex fonts, Phosphor icons and Playwright development tooling, pending implementation-plan approval and version checks.
+- Teach in gated slices. First slice: tokens/fonts and header composition. Agent demonstrates one small component; owner writes a sibling component, receives feedback and answers a sizing/state question before dependent work.
+- Non-goals: adding/moving/connecting/deleting nodes, drag behavior, editable workflow configuration, HTTP calls, persistence, authentication, email, panel drag-resizing, light theme and production deployment. Disabled future actions must not imply working functionality.
+
+## Capabilities
+
+### New Capabilities
+- `editor-workspace`: guest workspace regions, panel visibility, responsive containment and honest specimen presentation.
+
+### Modified Capabilities
+None. The earlier foundation change is complete but not archived; its guest-entry proposal remains historical, and its starter-content text is intentionally replaced by this change. No main capability specs exist yet.
+
+## Impact
+Touches apps/web route composition/layout/CSS, editor feature components/containers/hooks/fixtures and minimal shared UI. Proposed additions affect web dependencies and workspace lockfile; no installation occurs during planning. Playwright/browser setup is a separate task within the reviewed implementation plan. Approved design paths and the owner's learning baseline are recorded in design.md and docs/LEARNING.md. No server APIs or data storage are introduced.

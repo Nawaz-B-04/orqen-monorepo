@@ -1,0 +1,12 @@
+{
+  "source": "source.html",
+  "derivative": "render-reference.html",
+  "changes": [
+    "Removed generated interaction scripts and event handlers; parsed styling data without evaluation.",
+    "Replaced generated external texture and old radial gradient with a local 24px SVG dot tile on #131415.",
+    "Restored workflow title to owner-requested 14px.",
+    "Added native draggable attributes to 5 flat palette rows and a subtle optional selected-state rule.",
+    "Added a read-only geometry/font audit for the static reference capture."
+  ],
+  "applicationChanged": false
+}

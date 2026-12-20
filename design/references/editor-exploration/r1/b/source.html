@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Orqen — Customer profile check</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#e0e2ea",
+            "surface-tint": "#68d9c7",
+            "secondary": "#87d89a",
+            "on-primary-fixed": "#00201c",
+            "tertiary-container": "#dcad5f",
+            "surface-container-lowest": "#0a0f13",
+            "error": "#ffb4ab",
+            "error-container": "#93000a",
+            "on-secondary-container": "#87d899",
+            "surface-container": "#1c2025",
+            "on-surface": "#e0e2ea",
+            "inverse-on-surface": "#2d3136",
+            "outline": "#869390",
+            "surface-variant": "#31353b",
+            "on-tertiary": "#432c00",
+            "on-primary-container": "#005047",
+            "surface-container-highest": "#31353b",
+            "on-secondary-fixed": "#00210c",
+            "primary-container": "#54c7b5",
+            "surface-bright": "#36393f",
+            "primary": "#73e3d0",
+            "on-secondary-fixed-variant": "#005227",
+            "on-tertiary-fixed": "#281900",
+            "on-surface-variant": "#bcc9c5",
+            "surface-dim": "#101419",
+            "surface-container-low": "#181c21",
+            "on-primary-fixed-variant": "#005047",
+            "inverse-primary": "#006b5f",
+            "tertiary-fixed": "#ffdeac",
+            "tertiary-fixed-dim": "#efbf6f",
+            "inverse-surface": "#e0e2ea",
+            "secondary-fixed-dim": "#87d89a",
+            "secondary-container": "#01602e",
+            "on-primary": "#003730",
+            "tertiary": "#fac878",
+            "background": "#101419",
+            "secondary-fixed": "#a3f5b4",
+            "primary-fixed": "#85f6e2",
+            "on-tertiary-container": "#5f4000",
+            "on-error": "#690005",
+            "on-tertiary-fixed-variant": "#604100",
+            "outline-variant": "#3d4946",
+            "on-error-container": "#ffdad6",
+            "on-secondary": "#003919",
+            "primary-fixed-dim": "#68d9c7",
+            "surface": "#101419",
+            "surface-container-high": "#262a30"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "0.75rem",
+            "margin": "1rem",
+            "space-xl": "1.5rem",
+            "space-lg": "1rem",
+            "space-2xl": "2rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Geist"],
+            "label-md": ["Geist"],
+            "headline-sm": ["Geist"],
+            "code-xs": ["Geist Mono"],
+            "headline-md": ["Geist"],
+            "body-md": ["Geist"],
+            "headline-lg": ["Geist"],
+            "code-sm": ["Geist Mono"],
+            "label-sm": ["Geist"],
+            "code-md": ["Geist Mono"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-sm": ["15px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "code-xs": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "headline-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "code-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "code-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      user-select: none;
+    }
+    .canvas-dot-grid {
+      background-image: radial-gradient(circle, rgba(188, 201, 197, 0.12) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-sm text-body-sm antialiased selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<div class="w-screen h-screen flex flex-col bg-surface">
+<!-- 1. Top Toolbar (60px height) -->
+<header class="docked full-width top h-[60px] flex justify-between items-center w-full px-4 border-b border-outline-variant dark:border-outline-variant bg-surface-container-low dark:bg-surface-container-low shrink-0">
+<!-- Left: Orqen wordmark, divider, workflow title, Local draft -->
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2">
+<svg aria-hidden="true" class="text-primary shrink-0" fill="none" height="20" viewbox="0 0 20 20" width="20">
+<rect height="6" rx="1.5" stroke="currentColor" stroke-width="1.5" width="6" x="2.5" y="2.5"></rect>
+<rect height="6" rx="1.5" stroke="currentColor" stroke-width="1.5" width="6" x="11.5" y="11.5"></rect>
+<path d="M8.5 5.5H13C14.1046 5.5 15 6.39543 15 7.5V11.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+</svg>
+<span class="font-headline-md text-headline-md text-on-surface dark:text-on-surface tracking-tight">Orqen</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-2.5">
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Customer profile check</h1>
+<span class="font-label-md text-label-md text-on-surface-variant px-2 py-0.5 rounded-lg bg-surface-container border border-outline-variant">Local draft</span>
+</div>
+</div>
+<!-- Right: Undo, Redo, Notifications, Export, Run workflow -->
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" title="Undo" type="button">
+<span class="material-symbols-outlined">undo</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" title="Redo" type="button">
+<span class="material-symbols-outlined">redo</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" title="Notifications" type="button">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-4 w-px bg-outline-variant mx-1"></div>
+<button class="h-9 px-3 flex items-center justify-center rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors duration-150" type="button">
+          Export
+        </button>
+<button class="h-10 px-3.5 flex items-center gap-2 rounded-lg bg-primary-container text-on-primary-fixed font-label-md text-label-md font-semibold hover:bg-primary transition-colors duration-150" id="run-workflow-btn" type="button">
+<span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings: 'FILL' 1, 'wght' 400;">play_arrow</span>
+<span>Run workflow</span>
+<span class="font-code-sm text-code-sm text-on-primary-container ml-0.5">⌘↵</span>
+</button>
+</div>
+</header>
+<!-- Main Workspace Area -->
+<div class="flex-1 flex min-h-0 overflow-hidden">
+<!-- 2. Left Node Library Panel (208px width) -->
+<aside class="docked left w-[208px] h-full flex flex-col p-3 gap-3 border-r border-outline-variant dark:border-outline-variant bg-surface-container-low dark:bg-surface-container-low shrink-0">
+<div class="flex items-center justify-between pt-0.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Add nodes</h2>
+</div>
+<!-- Search nodes input (36px height) -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 16px;">search</span>
+<input class="w-full h-9 pl-8 pr-2.5 rounded-lg bg-surface border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm focus:outline-none focus:border-primary-container transition-colors duration-150" placeholder="Search nodes" type="text"/>
+</div>
+<!-- Grouped node items -->
+<nav class="flex flex-col gap-1.5 overflow-y-auto pr-0.5">
+<button class="w-full flex items-start gap-2.5 p-2 rounded-lg text-left text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150 group" type="button">
+<span class="material-symbols-outlined mt-0.5 text-on-surface-variant group-hover:text-primary transition-colors duration-150">play_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Manual trigger</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Start on click</span>
+</div>
+</button>
+<button class="w-full flex items-start gap-2.5 p-2 rounded-lg text-left text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150 group" type="button">
+<span class="material-symbols-outlined mt-0.5 text-on-surface-variant group-hover:text-primary transition-colors duration-150">http</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">HTTP request</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Call REST endpoint</span>
+</div>
+</button>
+<button class="w-full flex items-start gap-2.5 p-2 rounded-lg text-left text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150 group" type="button">
+<span class="material-symbols-outlined mt-0.5 text-on-surface-variant group-hover:text-primary transition-colors duration-150">call_split</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Condition</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Branch on rule</span>
+</div>
+</button>
+<button class="w-full flex items-start gap-2.5 p-2 rounded-lg text-left text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150 group" type="button">
+<span class="material-symbols-outlined mt-0.5 text-on-surface-variant group-hover:text-primary transition-colors duration-150">transform</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Transform</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Map or pick fields</span>
+</div>
+</button>
+<button class="w-full flex items-start gap-2.5 p-2 rounded-lg text-left text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150 group" type="button">
+<span class="material-symbols-outlined mt-0.5 text-on-surface-variant group-hover:text-primary transition-colors duration-150">timer</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Delay</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Pause execution</span>
+</div>
+</button>
+</nav>
+</aside>
+<!-- Center Column: Canvas + Bottom Run Panel -->
+<div class="flex-1 flex flex-col min-w-0 min-h-0">
+<!-- 3. Central Workflow Canvas -->
+<main class="relative flex-1 bg-surface canvas-dot-grid overflow-hidden flex items-center justify-center">
+<!-- Workflow Graph Container -->
+<div class="relative w-[920px] h-[240px] flex items-center justify-between px-4">
+<!-- SVG Connections Layer -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" fill="none" viewbox="0 0 920 240">
+<!-- Node 1 to Node 2 -->
+<path d="M 196 120 C 218 120, 218 120, 240 120" stroke="#3d4946" stroke-width="1.5"></path>
+<!-- Node 2 to Node 3 -->
+<path d="M 436 120 C 458 120, 458 120, 480 120" stroke="#3d4946" stroke-width="1.5"></path>
+<!-- Node 3 to Node 4 -->
+<path d="M 676 120 C 698 120, 698 120, 720 120" stroke="#54c7b5" stroke-width="1.5"></path>
+</svg>
+<!-- Node 1: Manual trigger -->
+<div class="workflow-node relative w-[180px] rounded-xl bg-surface-container border border-outline-variant p-3 cursor-pointer hover:border-outline transition-colors duration-150" data-node="Manual trigger">
+<!-- Output Port -->
+<div class="absolute -right-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-surface-container border border-outline"></div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 16px;">play_circle</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">Manual trigger</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+<span class="font-label-md text-label-md text-on-surface-variant">Trigger</span>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined" style="font-size: 15px; font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-code-sm text-code-sm">4ms</span>
+</div>
+</div>
+</div>
+<!-- Node 2: Login request -->
+<div class="workflow-node relative w-[196px] rounded-xl bg-surface-container border border-outline-variant p-3 cursor-pointer hover:border-outline transition-colors duration-150" data-node="Login request">
+<!-- Input & Output Ports -->
+<div class="absolute -left-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-surface-container border border-outline"></div>
+<div class="absolute -right-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-surface-container border border-outline"></div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 16px;">http</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">Login request</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+<span class="font-code-sm text-code-sm px-1.5 py-0.5 rounded bg-surface-container-low border border-outline-variant text-tertiary">POST</span>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined" style="font-size: 15px; font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-code-sm text-code-sm">318ms</span>
+</div>
+</div>
+</div>
+<!-- Node 3: Fetch profile (SELECTED) -->
+<div class="workflow-node relative w-[196px] rounded-xl bg-surface-container border border-primary-container p-3 cursor-pointer transition-colors duration-150" data-node="Fetch profile">
+<!-- Input & Output Ports -->
+<div class="absolute -left-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-primary-container border border-primary-container"></div>
+<div class="absolute -right-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-primary-container border border-primary-container"></div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary" style="font-size: 16px;">http</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">Fetch profile</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+<span class="font-code-sm text-code-sm px-1.5 py-0.5 rounded bg-surface-container-low border border-outline-variant text-primary">GET</span>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined" style="font-size: 15px; font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-code-sm text-code-sm">492ms</span>
+</div>
+</div>
+</div>
+<!-- Node 4: Pick fields -->
+<div class="workflow-node relative w-[180px] rounded-xl bg-surface-container border border-outline-variant p-3 cursor-pointer hover:border-outline transition-colors duration-150" data-node="Pick fields">
+<!-- Input Port -->
+<div class="absolute -left-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-surface-container border border-outline"></div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 16px;">transform</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">Pick fields</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+<span class="font-label-md text-label-md px-1.5 py-0.5 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant">Transform</span>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined" style="font-size: 15px; font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-code-sm text-code-sm">28ms</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom-left/center Canvas Zoom & Fit Controls -->
+<div class="absolute bottom-3 left-3 flex items-center gap-1 p-1 rounded-lg bg-surface-container-low border border-outline-variant">
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" title="Zoom out" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">zoom_out</span>
+</button>
+<span class="font-code-sm text-code-sm text-on-surface px-1.5 select-none">100%</span>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" title="Zoom in" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">zoom_in</span>
+</button>
+<div class="w-px h-4 bg-outline-variant mx-0.5"></div>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" title="Fit to view" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">fit_screen</span>
+</button>
+</div>
+</main>
+<!-- 5. Bottom Run Panel (224px height) -->
+<section class="h-[224px] flex flex-col border-t border-outline-variant bg-surface-container-low shrink-0">
+<!-- Header bar -->
+<div class="h-10 px-4 flex items-center justify-between border-b border-outline-variant shrink-0">
+<div class="flex items-center gap-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Latest run</h2>
+<div class="flex items-center gap-1.5 text-secondary" id="run-status-badge">
+<span class="material-symbols-outlined" style="font-size: 16px; font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md">Success</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">4 steps / 842ms</span>
+</div>
+<!-- Tabs: Output (active) | Input | Errors -->
+<div class="flex items-center h-full gap-4">
+<button class="run-tab h-full flex items-center font-label-md text-label-md text-primary border-b-2 border-primary-container" data-run-tab="output" type="button">Output</button>
+<button class="run-tab h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface border-b-2 border-transparent" data-run-tab="input" type="button">Input</button>
+<button class="run-tab h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface border-b-2 border-transparent" data-run-tab="errors" type="button">Errors</button>
+</div>
+</div>
+<!-- Split body -->
+<div class="flex-1 flex min-h-0">
+<!-- Left: Compact 4-step list -->
+<div class="w-[280px] border-r border-outline-variant p-2 flex flex-col gap-1 overflow-y-auto shrink-0">
+<div class="h-8 px-2.5 flex items-center justify-between rounded bg-surface-container-low hover:bg-surface-container cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-size: 15px; font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Manual trigger</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">4ms</span>
+</div>
+<div class="h-8 px-2.5 flex items-center justify-between rounded bg-surface-container-low hover:bg-surface-container cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-size: 15px; font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Login request</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">318ms</span>
+</div>
+<div class="h-8 px-2.5 flex items-center justify-between rounded bg-surface-container border border-outline-variant cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-size: 15px; font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Fetch profile</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">492ms</span>
+</div>
+<div class="h-8 px-2.5 flex items-center justify-between rounded bg-surface-container-low hover:bg-surface-container cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-size: 15px; font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Pick fields</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant">28ms</span>
+</div>
+</div>
+<!-- Right: Aligned monospace JSON viewer -->
+<div class="flex-1 p-3 bg-surface overflow-auto">
+<pre class="font-code-sm text-code-sm text-on-surface leading-relaxed" id="run-json-viewer">{"id":42,"name":"Alex Morgan","active":true}</pre>
+</div>
+</div>
+</section>
+</div>
+<!-- 4. Right Inspector Panel (336px width) -->
+<aside class="w-[336px] h-full flex flex-col border-l border-outline-variant bg-surface-container-low shrink-0">
+<!-- Header -->
+<div class="h-12 px-4 flex items-center justify-between border-b border-outline-variant shrink-0">
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="inspector-title">Fetch profile</h2>
+<span class="font-code-sm text-code-sm text-primary">GET</span>
+</div>
+<div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
+<!-- Name input (36px) -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant" for="node-name">Name</label>
+<input class="w-full h-9 px-2.5 rounded-lg bg-surface border border-outline-variant text-on-surface font-body-sm text-body-sm focus:outline-none focus:border-primary-container transition-colors duration-150" id="node-name" type="text" value="Fetch profile"/>
+</div>
+<!-- Method select (36px) + URL input (36px) -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant" for="node-url">Endpoint</label>
+<div class="flex items-center gap-2">
+<select aria-label="HTTP Method" class="h-9 px-2.5 rounded-lg bg-surface border border-outline-variant text-primary font-code-sm text-code-sm focus:outline-none focus:border-primary-container transition-colors duration-150">
+<option selected="" value="GET">GET</option>
+<option value="POST">POST</option>
+<option value="PUT">PUT</option>
+<option value="DELETE">DELETE</option>
+</select>
+<input class="flex-1 h-9 px-2.5 rounded-lg bg-surface border border-outline-variant text-on-surface font-code-sm text-code-sm focus:outline-none focus:border-primary-container transition-colors duration-150" id="node-url" type="text" value="https://api.example.com/profile"/>
+</div>
+</div>
+<!-- Tabs: Parameters | Headers (active) | Body -->
+<div class="flex flex-col">
+<div class="flex items-center gap-4 border-b border-outline-variant">
+<button class="inspector-tab py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface border-b-2 border-transparent" data-inspector-tab="parameters" type="button">Parameters</button>
+<button class="inspector-tab py-2 font-label-md text-label-md text-primary border-b-2 border-primary-container" data-inspector-tab="headers" type="button">Headers</button>
+<button class="inspector-tab py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-surface border-b-2 border-transparent" data-inspector-tab="body" type="button">Body</button>
+</div>
+<!-- Headers Content -->
+<div class="pt-3 flex flex-col gap-2" id="inspector-tab-content">
+<div class="grid grid-cols-5 gap-2 items-center">
+<input class="col-span-2 h-9 px-2.5 rounded-lg bg-surface border border-outline-variant text-on-surface font-code-sm text-code-sm focus:outline-none focus:border-primary-container" readonly="" type="text" value="Authorization"/>
+<input class="col-span-3 h-9 px-2.5 rounded-lg bg-surface border border-outline-variant text-on-surface-variant font-code-sm text-code-sm focus:outline-none focus:border-primary-container" readonly="" type="text" value="Bearer ••••••••_token"/>
+</div>
+</div>
+</div>
+<!-- Timeout input (36px) + helper text -->
+<div class="flex flex-col gap-1.5 pt-1">
+<label class="font-label-md text-label-md text-on-surface-variant" for="node-timeout">Timeout</label>
+<input class="w-full h-9 px-2.5 rounded-lg bg-surface border border-outline-variant text-on-surface font-code-sm text-code-sm focus:outline-none focus:border-primary-container transition-colors duration-150" id="node-timeout" type="text" value="10000ms"/>
+<span class="font-label-md text-label-md text-on-surface-variant">Abort request if no response within 10s</span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<script>
+    // Interactive node selection
+    const nodes = document.querySelectorAll('.workflow-node');
+    const inspectorTitle = document.getElementById('inspector-title');
+    const nodeNameInput = document.getElementById('node-name');
+
+    nodes.forEach(node => {
+      node.addEventListener('click', () => {
+        nodes.forEach(n => {
+          n.classList.remove('border-primary-container');
+          n.classList.add('border-outline-variant');
+        });
+        node.classList.remove('border-outline-variant');
+        node.classList.add('border-primary-container');
+        const name = node.getAttribute('data-node');
+        if (name) {
+          inspectorTitle.textContent = name;
+          nodeNameInput.value = name;
+        }
+      });
+    });
+
+    // Interactive inspector tabs
+    const inspectorTabs = document.querySelectorAll('.inspector-tab');
+    const inspectorContent = document.getElementById('inspector-tab-content');
+    const tabViews = {
+      headers: `
+        <div class="grid grid-cols-5 gap-2 items-center">
+          <input type="text" value="Authorization" readonly class="col-span-2 h-9 px-2.5 rounded-lg bg-surface border border-outline-variant text-on-surface font-code-sm text-code-sm focus:outline-none focus:border-primary-container">
+          <input type="text" value="Bearer ••••••••_token" readonly class="col-span-3 h-9 px-2.5 rounded-lg bg-surface border border-outline-variant text-on-surface-variant font-code-sm text-code-sm focus:outline-none focus:border-primary-container">
+        </div>
+      `,
+      parameters: `
+        <div class="h-9 px-2.5 flex items-center rounded-lg bg-surface border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+          No query parameters configured
+        </div>
+      `,
+      body: `
+        <div class="h-9 px-2.5 flex items-center rounded-lg bg-surface border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+          GET requests do not include a body
+        </div>
+      `
+    };
+
+    inspectorTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        inspectorTabs.forEach(t => {
+          t.classList.remove('text-primary', 'border-primary-container');
+          t.classList.add('text-on-surface-variant', 'border-transparent');
+        });
+        tab.classList.remove('text-on-surface-variant', 'border-transparent');
+        tab.classList.add('text-primary', 'border-primary-container');
+        const key = tab.getAttribute('data-inspector-tab');
+        if (tabViews[key]) inspectorContent.innerHTML = tabViews[key];
+      });
+    });
+
+    // Interactive bottom run panel tabs
+    const runTabs = document.querySelectorAll('.run-tab');
+    const runJsonViewer = document.getElementById('run-json-viewer');
+    const runViews = {
+      output: '{"id":42,"name":"Alex Morgan","active":true}',
+      input: '{"userId":42,"includeProfile":true}',
+      errors: '[]'
+    };
+
+    runTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        runTabs.forEach(t => {
+          t.classList.remove('text-primary', 'border-primary-container');
+          t.classList.add('text-on-surface-variant', 'border-transparent');
+        });
+        tab.classList.remove('text-on-surface-variant', 'border-transparent');
+        tab.classList.add('text-primary', 'border-primary-container');
+        const key = tab.getAttribute('data-run-tab');
+        if (runViews[key] !== undefined) runJsonViewer.textContent = runViews[key];
+      });
+    });
+  </script>
+</body></html>

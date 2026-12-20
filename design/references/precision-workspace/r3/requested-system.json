@@ -1,0 +1,53 @@
+{
+  "status": "draft",
+  "parentReference": "precision-workspace-r2",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "preserve": [
+    "Layout",
+    "Workspace proportions",
+    "Graphite surfaces",
+    "IBM Plex typography",
+    "Inspector groups",
+    "Execution dock"
+  ],
+  "library": "Flat draggable rows with hover/selected states; no resting card borders",
+  "categoryIcons": {
+    "trigger": "#DDB36A",
+    "http": "#82A9DF",
+    "conditional": "#B39DDB",
+    "transformation": "#68BEB5",
+    "database": "#929DDB",
+    "notification": "#D98DA6",
+    "delay": "#9CA3AF"
+  },
+  "brand": {
+    "accent": "#79D9B4",
+    "uses": [
+      "Selection",
+      "Focus",
+      "Primary actions"
+    ],
+    "symbol": "Draft minimal connected-port mark beside wordmark"
+  },
+  "proposedExecutionColors": {
+    "success": "#8DBB93",
+    "warning": "#D4AE6A",
+    "error": "#DA8B8B",
+    "running": "#82A9DF",
+    "idle": "#9CA3AF"
+  },
+  "canvas": {
+    "color": "#131415",
+    "gridPitch": 24,
+    "grid": "Subtle repeating dots without gradients/noise/vignette"
+  },
+  "requestBar": {
+    "height": 32,
+    "methodAndUrlUnified": true
+  },
+  "headers": "Inputs constrained to panel content bounds, not hidden by clipping",
+  "approval": null
+}

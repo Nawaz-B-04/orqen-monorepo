@@ -1,0 +1,51 @@
+{
+  "status": "draft-not-approved",
+  "description": "Requested design values, not a claim that generated output conforms.",
+  "canvas": "#101419",
+  "panel": "#171D24",
+  "node": "#202832",
+  "text": "#E8EDF2",
+  "muted": "#A6B1BE",
+  "border": "#303B48",
+  "action": "#54C7B5",
+  "actionText": "#102A24",
+  "success": "#79C98C",
+  "warning": "#E9B96A",
+  "error": "#F18B91",
+  "font": "Geist",
+  "mono": "Geist Mono",
+  "typeScale": {
+    "body": "14/20",
+    "navigation": "13/20",
+    "helper": "12/16",
+    "workflowTitle": "16/24 semibold",
+    "nodeTitle": "14/20 semibold",
+    "code": "12/18"
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32
+  ],
+  "sizing": {
+    "toolbar": 60,
+    "palette": 208,
+    "inspector": 336,
+    "resultsPanel": 224,
+    "control": 36,
+    "primaryButton": 40,
+    "iconVisual": 32,
+    "controlRadius": 6,
+    "nodeRadius": 10,
+    "border": 1
+  },
+  "requestedPaletteContrast": {
+    "bodyOnPanel": 14.4,
+    "mutedOnPanel": 7.8,
+    "buttonText": 7.41
+  },
+  "contrastCaveat": "Only the intended color pairs were calculated. Actual exports, all states, text sizes and non-text controls need review."
+}

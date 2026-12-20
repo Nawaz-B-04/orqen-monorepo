@@ -1,0 +1,11 @@
+{
+  "source": "source.html",
+  "derivative": "render-reference.html",
+  "changes": [
+    "Removed generated script blocks and event handlers before local rendering.",
+    "Parsed styling configuration as JSON5 data, without executing generated configuration code; retained pinned Tailwind 3.4.17 browser styling runtime.",
+    "Changed the single Customer profile check workflow-title span from 13px to owner-requested 14px."
+  ],
+  "applicationChanged": false,
+  "interactionTesting": false
+}

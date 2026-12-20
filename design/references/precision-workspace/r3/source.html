@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Orqen — Customer profile check</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "background": "#101112",
+          "surface": "#131415",
+          "surface-container-low": "#18191B",
+          "surface-container": "#202224",
+          "surface-container-lowest": "#121314",
+          "outline-variant": "#303236",
+          "on-surface": "#E8E9EB",
+          "on-surface-variant": "#A1A5AB",
+          "primary": "#79D9B4",
+          "on-primary": "#101112"
+        },
+        "borderRadius": {
+          "DEFAULT": "4px",
+          "lg": "6px"
+        },
+        "fontFamily": {
+          "sans": ["IBM Plex Sans", "sans-serif"],
+          "mono": ["IBM Plex Mono", "monospace"]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  .canvas-dot-grid {
+    background-color: #131415;
+    background-image: radial-gradient(rgba(161, 165, 171, 0.14) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #303236;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #45484E;
+  }
+</style>
+</head>
+<body class="bg-[#101112] text-[#E8E9EB] font-sans text-[13px] leading-[20px] w-[1440px] h-[900px] overflow-hidden flex flex-col select-none" style="--color-cat-trigger: #DDB36A; --color-cat-http: #82A9DF; --color-cat-condition: #B39DDB; --color-cat-transform: #68BEB5; --color-cat-delay: #9CA3AF; --color-cat-database: #929DDB; --color-cat-notification: #D98DA6;">
+<!-- TWO-TIER COMPACT TOP HEADER (36px + 40px = 76px) -->
+<header class="shrink-0 z-20">
+<!-- Tier 1: Top App Navigation (36px) -->
+<div class="h-[36px] bg-[#101112] flex justify-between items-center w-full px-4 border-b border-[#303236]">
+<div class="flex items-center gap-3"><div class="flex items-center gap-2">
+<svg class="w-[18px] h-[18px] text-[#E8E9EB] shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M9 5H6a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h3"></path>
+<path d="M15 5h3a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-3"></path>
+<circle class="text-[#79D9B4]" cx="9" cy="12" r="2" stroke="currentColor"></circle>
+<circle class="text-[#79D9B4]" cx="15" cy="12" r="2" stroke="currentColor"></circle>
+<path class="text-[#79D9B4]" d="M11 12h2" stroke="currentColor"></path>
+</svg>
+<span class="text-[14px] leading-[20px] font-semibold text-[#E8E9EB] tracking-tight">Orqen</span>
+</div>
+<span class="text-[#303236]">/</span>
+<nav class="flex items-center gap-2">
+<a class="text-[#79D9B4] text-[12px] leading-[16px] font-medium px-1.5 py-0.5 rounded-[4px] hover:bg-[#18191B] transition-colors" href="#">Workflows</a>
+<span class="text-[#A1A5AB] text-[12px] leading-[16px]">/</span>
+<span class="text-[13px] leading-[20px] font-medium text-[#E8E9EB]">Customer profile check</span>
+</nav></div>
+<div class="flex items-center gap-2">
+<span class="text-[12px] leading-[16px] text-[#A1A5AB]">Browser runtime</span>
+</div>
+</div>
+<!-- Tier 2: Workflow Toolbar (40px) -->
+<div class="h-[40px] bg-[#18191B] flex justify-between items-center w-full px-4 border-b border-[#303236]">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-[#121314] border border-[#303236] text-[12px] leading-[16px] text-[#A1A5AB]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#79D9B4]"></span>
+          Local draft
+        </span>
+<div class="h-4 w-px bg-[#303236] mx-1"></div>
+<button class="p-1.5 rounded-[4px] text-[#A1A5AB] hover:bg-[#202224] hover:text-[#E8E9EB] transition-colors" title="Undo" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M9 14L4 9l5-5"></path>
+<path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"></path>
+</svg>
+</button>
+<button class="p-1.5 rounded-[4px] text-[#A1A5AB] hover:bg-[#202224] hover:text-[#E8E9EB] transition-colors" title="Redo" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M15 14l5-5-5-5"></path>
+<path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"></path>
+</svg>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="relative p-1.5 rounded-[4px] text-[#A1A5AB] hover:bg-[#202224] hover:text-[#E8E9EB] transition-colors" title="Notifications" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+</svg>
+</button>
+<button class="h-[32px] px-3 rounded-[4px] bg-[#121314] border border-[#303236] text-[12px] leading-[16px] font-medium text-[#E8E9EB] hover:bg-[#202224] transition-colors" type="button">
+          Export
+        </button>
+<button class="h-[32px] px-3 rounded-[4px] bg-[#79D9B4] text-[#101112] text-[12px] leading-[16px] font-medium flex items-center gap-1.5 hover:opacity-95 transition-opacity" id="run-workflow-btn" type="button">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<polygon points="6 4 20 12 6 20 6 4"></polygon>
+</svg>
+<span>Run workflow</span>
+<span class="ml-1 px-1 py-0.5 rounded-[4px] bg-[#101112]/15 font-mono text-[12px] leading-[14px] text-[#101112]">Ctrl+Enter</span>
+</button>
+</div>
+</div>
+</header>
+<!-- MAIN WORKSPACE BODY (800px height) -->
+<div class="flex-1 flex min-h-0 overflow-hidden">
+<!-- LEFT SEARCHABLE NODE LIBRARY (192px) -->
+<aside class="w-[192px] shrink-0 bg-[#18191B] border-r border-[#303236] flex flex-col h-full">
+<div class="px-2.5 pt-3 pb-2.5 border-b border-[#303236]">
+<div class="flex items-center justify-between mb-2 px-1">
+<h2 class="text-[13px] leading-[20px] font-semibold text-[#E8E9EB]">Node Library</h2>
+</div>
+<div class="relative">
+<svg class="w-3.5 h-3.5 text-[#A1A5AB] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<path d="M21 21l-4.35-4.35"></path>
+</svg>
+<input class="w-full h-[32px] pl-7 pr-6 rounded-[4px] bg-[#121314] border border-[#303236] text-[12px] leading-[16px] text-[#E8E9EB] placeholder:text-[#A1A5AB] focus:outline-none focus:border-[#79D9B4] transition-colors" placeholder="Search nodes" type="text"/>
+<span class="absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[12px] leading-[16px] text-[#A1A5AB]">/</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-2 py-2 space-y-1.5"><!-- Category: Triggers -->
+<div class="node-category">
+<button class="category-toggle w-full flex items-center justify-between px-1.5 py-1 rounded-[4px] text-[#A1A5AB] hover:bg-[#202224] hover:text-[#E8E9EB] transition-colors" type="button">
+<span class="text-[12px] leading-[16px] font-medium">Triggers</span>
+<svg class="category-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M6 9l6 6 6-6"></path>
+</svg>
+</button>
+<div class="category-items mt-1 space-y-0.5">
+<div class="group flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-[4px] hover:bg-[#202224] cursor-grab transition-colors">
+<div class="flex items-start gap-2 min-w-0">
+<svg class="w-4 h-4 text-[#DDB36A] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+</svg>
+<div class="min-w-0">
+<div class="text-[12px] leading-[16px] font-medium text-[#E8E9EB] truncate">Manual trigger</div>
+<div class="text-[12px] leading-[16px] text-[#A1A5AB] truncate">Start on demand</div>
+</div>
+</div>
+<svg class="w-3.5 h-3.5 text-[#A1A5AB] opacity-0 group-hover:opacity-100 shrink-0 transition-opacity" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="9" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle>
+<circle cx="15" cy="6" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="18" r="1"></circle>
+</svg>
+</div>
+</div>
+</div>
+<!-- Category: Requests -->
+<div class="node-category">
+<button class="category-toggle w-full flex items-center justify-between px-1.5 py-1 rounded-[4px] text-[#A1A5AB] hover:bg-[#202224] hover:text-[#E8E9EB] transition-colors" type="button">
+<span class="text-[12px] leading-[16px] font-medium">Requests</span>
+<svg class="category-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M6 9l6 6 6-6"></path>
+</svg>
+</button>
+<div class="category-items mt-1 space-y-0.5">
+<div class="group flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-[4px] hover:bg-[#202224] cursor-grab transition-colors">
+<div class="flex items-start gap-2 min-w-0">
+<svg class="w-4 h-4 text-[#82A9DF] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<path d="M3.6 9h16.8"></path>
+<path d="M3.6 15h16.8"></path>
+<path d="M11.5 3a17 17 0 0 0 0 18"></path>
+<path d="M12.5 3a17 17 0 0 1 0 18"></path>
+</svg>
+<div class="min-w-0">
+<div class="text-[12px] leading-[16px] font-medium text-[#E8E9EB] truncate">HTTP request</div>
+<div class="text-[12px] leading-[16px] text-[#A1A5AB] truncate">REST / JSON call</div>
+</div>
+</div>
+<svg class="w-3.5 h-3.5 text-[#A1A5AB] opacity-0 group-hover:opacity-100 shrink-0 transition-opacity" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="9" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle>
+<circle cx="15" cy="6" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="18" r="1"></circle>
+</svg>
+</div>
+</div>
+</div>
+<!-- Category: Logic -->
+<div class="node-category">
+<button class="category-toggle w-full flex items-center justify-between px-1.5 py-1 rounded-[4px] text-[#A1A5AB] hover:bg-[#202224] hover:text-[#E8E9EB] transition-colors" type="button">
+<span class="text-[12px] leading-[16px] font-medium">Logic</span>
+<svg class="category-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M6 9l6 6 6-6"></path>
+</svg>
+</button>
+<div class="category-items mt-1 space-y-0.5">
+<div class="group flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-[4px] hover:bg-[#202224] cursor-grab transition-colors">
+<div class="flex items-start gap-2 min-w-0">
+<svg class="w-4 h-4 text-[#B39DDB] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="6" cy="6" r="2.5"></circle>
+<circle cx="18" cy="6" r="2.5"></circle>
+<circle cx="6" cy="18" r="2.5"></circle>
+<path d="M6 8.5v7"></path>
+<path d="M18 8.5a6 6 0 0 1-6 6H6"></path>
+</svg>
+<div class="min-w-0">
+<div class="text-[12px] leading-[16px] font-medium text-[#E8E9EB] truncate">Condition</div>
+<div class="text-[12px] leading-[16px] text-[#A1A5AB] truncate">Branch true / false</div>
+</div>
+</div>
+<svg class="w-3.5 h-3.5 text-[#A1A5AB] opacity-0 group-hover:opacity-100 shrink-0 transition-opacity" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="9" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle>
+<circle cx="15" cy="6" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="18" r="1"></circle>
+</svg>
+</div>
+</div>
+</div>
+<!-- Category: Data -->
+<div class="node-category">
+<button class="category-toggle w-full flex items-center justify-between px-1.5 py-1 rounded-[4px] text-[#A1A5AB] hover:bg-[#202224] hover:text-[#E8E9EB] transition-colors" type="button">
+<span class="text-[12px] leading-[16px] font-medium">Data</span>
+<svg class="category-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M6 9l6 6 6-6"></path>
+</svg>
+</button>
+<div class="category-items mt-1 space-y-0.5">
+<div class="group flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-[4px] hover:bg-[#202224] cursor-grab transition-colors">
+<div class="flex items-start gap-2 min-w-0">
+<svg class="w-4 h-4 text-[#68BEB5] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<ellipse cx="12" cy="6" rx="7" ry="3"></ellipse>
+<path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"></path>
+<path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"></path>
+</svg>
+<div class="min-w-0">
+<div class="text-[12px] leading-[16px] font-medium text-[#E8E9EB] truncate">Transform</div>
+<div class="text-[12px] leading-[16px] text-[#A1A5AB] truncate">Map &amp; pick fields</div>
+</div>
+</div>
+<svg class="w-3.5 h-3.5 text-[#A1A5AB] opacity-0 group-hover:opacity-100 shrink-0 transition-opacity" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="9" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle>
+<circle cx="15" cy="6" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="18" r="1"></circle>
+</svg>
+</div>
+</div>
+</div>
+<!-- Category: Utilities -->
+<div class="node-category">
+<button class="category-toggle w-full flex items-center justify-between px-1.5 py-1 rounded-[4px] text-[#A1A5AB] hover:bg-[#202224] hover:text-[#E8E9EB] transition-colors" type="button">
+<span class="text-[12px] leading-[16px] font-medium">Utilities</span>
+<svg class="category-chevron w-3.5 h-3.5 transition-transform duration-150" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M6 9l6 6 6-6"></path>
+</svg>
+</button>
+<div class="category-items mt-1 space-y-0.5">
+<div class="group flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-[4px] hover:bg-[#202224] cursor-grab transition-colors">
+<div class="flex items-start gap-2 min-w-0">
+<svg class="w-4 h-4 text-[#9CA3AF] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<path d="M12 7v5l3 2"></path>
+</svg>
+<div class="min-w-0">
+<div class="text-[12px] leading-[16px] font-medium text-[#E8E9EB] truncate">Delay</div>
+<div class="text-[12px] leading-[16px] text-[#A1A5AB] truncate">Pause execution</div>
+</div>
+</div>
+<svg class="w-3.5 h-3.5 text-[#A1A5AB] opacity-0 group-hover:opacity-100 shrink-0 transition-opacity" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="9" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle>
+<circle cx="15" cy="6" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="18" r="1"></circle>
+</svg>
+</div>
+</div>
+</div></div>
+</aside>
+<!-- CENTER WORKFLOW CANVAS + BOTTOM EXECUTION DOCK -->
+<div class="flex-1 flex flex-col min-w-0 min-h-0">
+<!-- CENTRAL WORKFLOW CANVAS -->
+<main class="flex-1 relative bg-[#131415] canvas-dot-grid overflow-hidden flex items-center justify-center" style='background-color: #131415; background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDcVzkdaGZmaP_zhj3KaTWhJa1MGjwC-WlYzw7YfLTJ8mWG7QoF9Z8dxRgoafEuea6FwUIrKnnfv5GFzgnbi4OTZFbJQFhotd-RfUwf_MQACxPQKeEkYFXsiDJkOCqms9iIeLHcEp5zVl31zOcm3WHZ9vlib4efMuUVLexwl7Byj-WHZvojYmyB5XAln-FZqa4d52H_wQXkeRtgJxMGaM23pga-_iXAjwguKBnCAuddPaRzBx-NpjBSlvhuem9U"); background-size: 24px 24px;'>
+<!-- Centered 2x2 Serpentine Graph Container (544x312) -->
+<div class="relative w-[544px] h-[312px]">
+<!-- SVG Elbow Connectors with Arrowheads -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" fill="none" viewbox="0 0 544 312">
+<defs>
+<marker id="arrow-graphite" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 1 2 L 8 5 L 1 8 z" fill="#737B83"></path>
+</marker>
+<marker id="arrow-primary" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 1 2 L 8 5 L 1 8 z" fill="#79D9B4"></path>
+</marker>
+</defs>
+<!-- 1. Manual trigger (right handle boundary: x=244, y=68) -> Fetch profile (left handle boundary: x=300, y=68) -->
+<path d="M 244 68 L 298 68" marker-end="url(#arrow-graphite)" stroke="#737B83" stroke-width="1.5"></path>
+<!-- 2. Fetch profile (bottom handle boundary: x=416, y=126) -> Pick fields (top handle boundary: x=416, y=174) -->
+<path d="M 416 126 L 416 172" marker-end="url(#arrow-primary)" stroke="#79D9B4" stroke-width="1.5"></path>
+<!-- 3. Pick fields (left handle boundary: x=300, y=230) -> Is active? (right handle boundary: x=244, y=230) -->
+<path d="M 300 230 L 246 230" marker-end="url(#arrow-graphite)" stroke="#737B83" stroke-width="1.5"></path>
+</svg>
+<!-- NODE 1: Manual trigger (Top-Left) -->
+<div class="absolute left-[16px] top-[16px] w-[224px] h-[106px] rounded-[6px] bg-[#202224] border border-[#303236] p-3 flex flex-col justify-between hover:border-[#A1A5AB]/50 transition-colors">
+<div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 min-w-0">
+<svg class="w-4 h-4 shrink-0 text-[#DDB36A]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+</svg>
+<span class="text-[13px] leading-[20px] font-medium text-[#E8E9EB] truncate">Manual trigger</span>
+</div>
+<span class="text-[12px] leading-[16px] text-[#A1A5AB] shrink-0">Trigger</span>
+</div>
+<div class="mt-1 text-[12px] leading-[16px] text-[#A1A5AB] truncate">On-demand start</div>
+</div>
+<div class="flex items-center justify-between text-[12px] leading-[16px]">
+<span class="inline-flex items-center gap-1 text-[#8DBB93]">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<path d="M9 12l2 2 4-4"></path>
+</svg>
+                Success
+              </span>
+<span class="font-mono text-[12px] leading-[16px] text-[#A1A5AB]">2ms</span>
+</div>
+<!-- Output Port (Right) -->
+<div class="absolute -right-[4px] top-[48px] w-[8px] h-[8px] rounded-full bg-[#737B83] border border-[#202224]"></div>
+</div>
+<!-- NODE 2: Fetch profile (Top-Right, SELECTED) -->
+<div class="absolute left-[304px] top-[16px] w-[224px] h-[106px] rounded-[6px] bg-[#202224] border border-[#79D9B4] p-3 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 min-w-0">
+<svg class="w-4 h-4 shrink-0 text-[#82A9DF]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<path d="M3.6 9h16.8"></path>
+<path d="M3.6 15h16.8"></path>
+<path d="M11.5 3a17 17 0 0 0 0 18"></path>
+<path d="M12.5 3a17 17 0 0 1 0 18"></path>
+</svg>
+<span class="text-[13px] leading-[20px] font-medium text-[#E8E9EB] truncate">Fetch profile</span>
+</div>
+<span class="text-[12px] leading-[16px] text-[#A1A5AB] shrink-0">HTTP request</span>
+</div>
+<div class="mt-1 font-mono text-[12px] leading-[16px] text-[#A1A5AB] truncate">GET /profile</div>
+</div>
+<div class="flex items-center justify-between text-[12px] leading-[16px]">
+<span class="inline-flex items-center gap-1 text-[#8DBB93]">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<path d="M9 12l2 2 4-4"></path>
+</svg>
+                Success
+              </span>
+<span class="font-mono text-[12px] leading-[16px] text-[#A1A5AB]">798ms</span>
+</div>
+<!-- Input Port (Left) -->
+<div class="absolute -left-[4px] top-[48px] w-[8px] h-[8px] rounded-full bg-[#202224] border-[1.5px] border-[#737B83]"></div>
+<!-- Output Port (Bottom) -->
+<div class="absolute left-[108px] -bottom-[4px] w-[8px] h-[8px] rounded-full bg-[#79D9B4] border border-[#202224]"></div>
+</div>
+<!-- NODE 3: Pick fields (Bottom-Right) -->
+<div class="absolute left-[304px] top-[178px] w-[224px] h-[106px] rounded-[6px] bg-[#202224] border border-[#303236] p-3 flex flex-col justify-between hover:border-[#A1A5AB]/50 transition-colors">
+<div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 min-w-0">
+<svg class="w-4 h-4 shrink-0 text-[#68BEB5]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<ellipse cx="12" cy="6" rx="7" ry="3"></ellipse>
+<path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6"></path>
+<path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"></path>
+</svg>
+<span class="text-[13px] leading-[20px] font-medium text-[#E8E9EB] truncate">Pick fields</span>
+</div>
+<span class="text-[12px] leading-[16px] text-[#A1A5AB] shrink-0">Transform</span>
+</div>
+<div class="mt-1 font-mono text-[12px] leading-[16px] text-[#A1A5AB] truncate">pick id,name,active</div>
+</div>
+<div class="flex items-center justify-between text-[12px] leading-[16px]">
+<span class="inline-flex items-center gap-1 text-[#8DBB93]">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<path d="M9 12l2 2 4-4"></path>
+</svg>
+                Success
+              </span>
+<span class="font-mono text-[12px] leading-[16px] text-[#A1A5AB]">12ms</span>
+</div>
+<!-- Input Port (Top) -->
+<div class="absolute left-[108px] -top-[4px] w-[8px] h-[8px] rounded-full bg-[#202224] border-[1.5px] border-[#79D9B4]"></div>
+<!-- Output Port (Left) -->
+<div class="absolute -left-[4px] top-[48px] w-[8px] h-[8px] rounded-full bg-[#737B83] border border-[#202224]"></div>
+</div>
+<!-- NODE 4: Is active? (Bottom-Left) -->
+<div class="absolute left-[16px] top-[178px] w-[224px] h-[118px] rounded-[6px] bg-[#202224] border border-[#303236] p-3 flex flex-col justify-between hover:border-[#A1A5AB]/50 transition-colors">
+<div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 min-w-0">
+<svg class="w-4 h-4 shrink-0 text-[#B39DDB]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="6" cy="6" r="2.5"></circle>
+<circle cx="18" cy="6" r="2.5"></circle>
+<circle cx="6" cy="18" r="2.5"></circle>
+<path d="M6 8.5v7"></path>
+<path d="M18 8.5a6 6 0 0 1-6 6H6"></path>
+</svg>
+<span class="text-[13px] leading-[20px] font-medium text-[#E8E9EB] truncate">Is active?</span>
+</div>
+<span class="text-[12px] leading-[16px] text-[#A1A5AB] shrink-0">Condition</span>
+</div>
+<div class="mt-1 font-mono text-[12px] leading-[16px] text-[#A1A5AB] truncate">active equals true</div>
+</div>
+<div class="flex items-center justify-between text-[12px] leading-[16px]">
+<span class="inline-flex items-center gap-1 text-[#8DBB93]">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<path d="M9 12l2 2 4-4"></path>
+</svg>
+                Success
+              </span>
+<span class="font-mono text-[12px] leading-[16px] text-[#A1A5AB]">30ms</span>
+</div>
+<!-- Branch Ports -->
+<div class="flex items-center justify-between pt-1.5 border-t border-[#303236] font-mono text-[12px] leading-[16px]">
+<div class="flex items-center gap-1.5 text-[#79D9B4]">
+<span>true</span>
+<span class="w-[7px] h-[7px] rounded-full bg-[#79D9B4]"></span>
+</div>
+<div class="flex items-center gap-1.5 text-[#A1A5AB]">
+<span>false</span>
+<span class="w-[7px] h-[7px] rounded-full bg-[#202224] border border-[#737B83]"></span>
+</div>
+</div>
+<!-- Input Port (Right) -->
+<div class="absolute -right-[4px] top-[48px] w-[8px] h-[8px] rounded-full bg-[#202224] border-[1.5px] border-[#737B83]"></div>
+</div>
+</div>
+<!-- Compact Zoom Controls in Canvas Corner -->
+<div class="absolute bottom-3 right-3 flex items-center bg-[#18191B] border border-[#303236] rounded-[4px] divide-x divide-[#303236]">
+<button class="px-2 py-1 text-[12px] leading-[16px] text-[#A1A5AB] hover:text-[#E8E9EB] hover:bg-[#202224] transition-colors" title="Zoom out" type="button">-</button>
+<span class="px-2 py-1 font-mono text-[12px] leading-[16px] text-[#E8E9EB]">100%</span>
+<button class="px-2 py-1 text-[12px] leading-[16px] text-[#A1A5AB] hover:text-[#E8E9EB] hover:bg-[#202224] transition-colors" title="Zoom in" type="button">+</button>
+<button class="px-2 py-1 text-[12px] leading-[16px] text-[#A1A5AB] hover:text-[#E8E9EB] hover:bg-[#202224] transition-colors" title="Fit to view" type="button">fit</button>
+</div>
+</main>
+<!-- COLLAPSIBLE BOTTOM EXECUTION DOCK (220px) -->
+<section class="h-[220px] shrink-0 bg-[#18191B] border-t border-[#303236] flex flex-col" id="execution-panel">
+<!-- Horizontal Resize Grip -->
+<div class="h-2 w-full cursor-row-resize flex items-center justify-center hover:bg-[#202224] transition-colors">
+<div class="w-8 h-[2px] rounded-full bg-[#303236]"></div>
+</div>
+<!-- Execution Header -->
+<div class="h-9 px-4 flex items-center justify-between border-b border-[#303236] shrink-0">
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-1.5 text-[#E8E9EB] hover:text-[#79D9B4] transition-colors" id="toggle-exec-panel" type="button">
+<svg class="w-4 h-4 transition-transform duration-150" fill="none" id="exec-chevron" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M6 9l6 6 6-6"></path>
+</svg>
+<span class="text-[13px] leading-[20px] font-semibold">Last execution</span>
+</button>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[4px] text-[12px] leading-[16px] font-medium bg-[#8DBB93]/15 text-[#8DBB93]">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<path d="M9 12l2 2 4-4"></path>
+</svg>
+              Success
+            </span>
+<span class="font-mono text-[12px] leading-[16px] text-[#A1A5AB]">HTTP 200 OK</span>
+<span class="font-mono text-[12px] leading-[16px] text-[#A1A5AB]">842ms total</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="exec-tab px-2 py-1 rounded-[4px] text-[12px] leading-[16px] text-[#A1A5AB] hover:text-[#E8E9EB] hover:bg-[#202224]" data-exec-tab="input" type="button">Input</button>
+<button class="exec-tab px-2 py-1 rounded-[4px] text-[12px] leading-[16px] font-medium text-[#79D9B4] bg-[#202224]" data-exec-tab="output" type="button">Output</button>
+<button class="exec-tab px-2 py-1 rounded-[4px] text-[12px] leading-[16px] text-[#A1A5AB] hover:text-[#E8E9EB] hover:bg-[#202224]" data-exec-tab="logs" type="button">Logs</button>
+<button class="exec-tab px-2 py-1 rounded-[4px] text-[12px] leading-[16px] text-[#A1A5AB] hover:text-[#E8E9EB] hover:bg-[#202224]" data-exec-tab="errors" type="button">Errors</button>
+<button class="exec-tab px-2 py-1 rounded-[4px] text-[12px] leading-[16px] text-[#A1A5AB] hover:text-[#E8E9EB] hover:bg-[#202224]" data-exec-tab="timeline" type="button">Timeline</button>
+</div>
+</div>
+<!-- Execution Body -->
+<div class="flex-1 flex min-h-0 overflow-hidden" id="exec-body">
+<!-- Step List on Left -->
+<div class="w-48 shrink-0 border-r border-[#303236] overflow-y-auto py-1.5 px-1.5 space-y-0.5">
+<div class="flex items-center justify-between px-2 py-1 rounded-[4px] text-[#A1A5AB] hover:bg-[#202224] cursor-pointer">
+<span class="text-[12px] leading-[16px] truncate">Trigger</span>
+<span class="font-mono text-[12px] leading-[16px]">2ms</span>
+</div>
+<div class="flex items-center justify-between px-2 py-1 rounded-[4px] bg-[#202224] text-[#E8E9EB] cursor-pointer">
+<span class="text-[12px] leading-[16px] font-medium text-[#79D9B4] truncate">Fetch profile</span>
+<span class="font-mono text-[12px] leading-[16px] text-[#A1A5AB]">798ms</span>
+</div>
+<div class="flex items-center justify-between px-2 py-1 rounded-[4px] text-[#A1A5AB] hover:bg-[#202224] cursor-pointer">
+<span class="text-[12px] leading-[16px] truncate">Pick fields</span>
+<span class="font-mono text-[12px] leading-[16px]">12ms</span>
+</div>
+<div class="flex items-center justify-between px-2 py-1 rounded-[4px] text-[#A1A5AB] hover:bg-[#202224] cursor-pointer">
+<span class="text-[12px] leading-[16px] truncate">Is active?</span>
+<span class="font-mono text-[12px] leading-[16px]">30ms</span>
+</div>
+</div>
+<!-- Input Tab Content (Hidden) -->
+<div class="hidden flex-1 overflow-y-auto p-3 bg-[#121314] font-mono text-[12px] leading-[18px] text-[#A1A5AB]" id="exec-content-input">
+            {}
+          </div>
+<!-- Output Tab Content -->
+<div class="flex-1 overflow-y-auto p-3 bg-[#121314] font-mono text-[13px] leading-[20px]" id="exec-content-output">
+<div class="grid grid-cols-[24px_1fr] gap-x-3">
+<span class="text-right text-[#A1A5AB]/50 select-none">1</span>
+<span class="text-[#E8E9EB]">{</span>
+<span class="text-right text-[#A1A5AB]/50 select-none">2</span>
+<span class="pl-4"><span class="text-[#79D9B4]">"id"</span><span class="text-[#A1A5AB]">: </span><span class="text-[#ffb78a]">42</span><span class="text-[#A1A5AB]">,</span></span>
+<span class="text-right text-[#A1A5AB]/50 select-none">3</span>
+<span class="pl-4"><span class="text-[#79D9B4]">"name"</span><span class="text-[#A1A5AB]">: </span><span class="text-[#E8E9EB]">"Alex Morgan"</span><span class="text-[#A1A5AB]">,</span></span>
+<span class="text-right text-[#A1A5AB]/50 select-none">4</span>
+<span class="pl-4"><span class="text-[#79D9B4]">"active"</span><span class="text-[#A1A5AB]">: </span><span class="text-[#79D9B4]">true</span></span>
+<span class="text-right text-[#A1A5AB]/50 select-none">5</span>
+<span class="text-[#E8E9EB]">}</span>
+</div>
+</div>
+<!-- Logs Tab Content (Hidden) -->
+<div class="hidden flex-1 overflow-y-auto p-3 bg-[#121314] font-mono text-[12px] leading-[18px] space-y-1" id="exec-content-logs">
+<div class="flex gap-3"><span class="text-[#A1A5AB]/60">14:22:01.104</span><span class="text-[#A1A5AB]">[Trigger] Manual trigger started</span></div>
+<div class="flex gap-3"><span class="text-[#A1A5AB]/60">14:22:01.106</span><span class="text-[#79D9B4]">[Fetch profile] GET https://api.example.com/profile → 200 OK (798ms)</span></div>
+<div class="flex gap-3"><span class="text-[#A1A5AB]/60">14:22:01.904</span><span class="text-[#A1A5AB]">[Pick fields] Mapped 3 keys (12ms)</span></div>
+<div class="flex gap-3"><span class="text-[#A1A5AB]/60">14:22:01.916</span><span class="text-[#A1A5AB]">[Is active?] Evaluated true (30ms)</span></div>
+</div>
+<!-- Errors Tab Content (Hidden) -->
+<div class="hidden flex-1 overflow-y-auto p-3 bg-[#121314] text-[12px] leading-[16px] text-[#A1A5AB]" id="exec-content-errors">
+            No errors recorded in last execution.
+          </div>
+<!-- Timeline Tab Content (Hidden) -->
+<div class="hidden flex-1 overflow-y-auto p-3 bg-[#121314] font-mono text-[12px] leading-[18px] text-[#A1A5AB]" id="exec-content-timeline">
+            Total execution time: 842ms (Trigger 2ms, Fetch profile 798ms, Pick fields 12ms, Is active? 30ms)
+          </div>
+</div>
+</section>
+</div>
+<!-- VERTICAL RESIZE DIVIDER / GRIP FOR INSPECTOR -->
+<div class="w-[4px] shrink-0 bg-[#18191B] border-l border-[#303236] cursor-col-resize flex items-center justify-center hover:bg-[#202224] transition-colors">
+<div class="w-[2px] h-8 rounded-full bg-[#303236]"></div>
+</div>
+<!-- RIGHT INSPECTOR (320px, Full-Height) -->
+<aside class="w-[320px] shrink-0 bg-[#18191B] flex flex-col h-full overflow-y-auto">
+<!-- Inspector Header -->
+<div class="px-4 py-3 border-b border-[#303236] flex items-center justify-between">
+<div>
+<h2 class="text-[13px] leading-[20px] font-semibold text-[#E8E9EB]">Fetch profile</h2>
+<span class="text-[12px] leading-[16px] text-[#A1A5AB]">HTTP request</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded-[4px] text-[#A1A5AB] hover:text-[#E8E9EB] hover:bg-[#202224] transition-colors" title="More actions" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="1"></circle>
+<circle cx="19" cy="12" r="1"></circle>
+<circle cx="5" cy="12" r="1"></circle>
+</svg>
+</button>
+<button class="p-1 rounded-[4px] text-[#A1A5AB] hover:text-[#E8E9EB] hover:bg-[#202224] transition-colors" title="Close inspector" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M18 6L6 18M6 6l12 12"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Group: General -->
+<div class="p-4 space-y-3 border-b border-[#303236]">
+<div class="text-[12px] leading-[16px] font-medium text-[#A1A5AB]">General</div>
+<div>
+<label class="block text-[12px] leading-[16px] text-[#A1A5AB] mb-1">Name</label>
+<input class="w-full h-[32px] px-2.5 rounded-[4px] bg-[#121314] border border-[#303236] text-[13px] leading-[20px] text-[#E8E9EB] focus:outline-none focus:border-[#79D9B4] transition-colors" type="text" value="Fetch profile"/>
+</div>
+</div>
+<!-- Group: Request -->
+<div class="p-4 space-y-3 border-b border-[#303236]"><div class="text-[12px] leading-[16px] font-medium text-[#A1A5AB]">Request</div>
+<div>
+<label class="block text-[12px] leading-[16px] text-[#A1A5AB] mb-1">Request URL</label>
+<div class="w-full h-[32px] flex items-center rounded-[4px] bg-[#121314] border border-[#303236] focus-within:border-[#79D9B4] transition-colors overflow-hidden box-border">
+<select class="w-[62px] shrink-0 h-full px-2 bg-transparent border-0 border-r border-[#303236] font-mono text-[13px] leading-[20px] text-[#82A9DF] focus:outline-none focus:ring-0 cursor-pointer">
+<option selected="">GET</option>
+<option>POST</option>
+<option>PUT</option>
+<option>DELETE</option>
+</select>
+<input class="flex-1 min-w-0 h-full px-2.5 bg-transparent border-0 font-mono text-[13px] leading-[20px] text-[#E8E9EB] focus:outline-none focus:ring-0" type="text" value="https://api.example.com/profile"/>
+<button class="shrink-0 p-1.5 mr-0.5 rounded-[4px] text-[#A1A5AB] hover:text-[#E8E9EB] transition-colors" title="Copy URL" type="button">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24">
+<rect height="13" rx="2" width="13" x="9" y="9"></rect>
+<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Parameters / Headers / Body Tabs -->
+<div class="pt-1 border-b border-[#303236] flex items-center gap-4">
+<button class="insp-tab pb-2 text-[12px] leading-[16px] text-[#A1A5AB] hover:text-[#E8E9EB] border-b-2 border-transparent" data-insp-tab="params" type="button">Parameters</button>
+<button class="insp-tab pb-2 text-[12px] leading-[16px] font-medium text-[#79D9B4] border-b-2 border-[#79D9B4]" data-insp-tab="headers" type="button">Headers</button>
+<button class="insp-tab pb-2 text-[12px] leading-[16px] text-[#A1A5AB] hover:text-[#E8E9EB] border-b-2 border-transparent" data-insp-tab="body" type="button">Body</button>
+</div>
+<!-- Tab Content: Headers -->
+<div class="space-y-2 pt-1" id="insp-content-headers">
+<div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2 w-full box-border">
+<input class="w-full min-w-0 box-border h-[32px] px-2.5 rounded-[4px] bg-[#121314] border border-[#303236] font-mono text-[13px] leading-[20px] text-[#E8E9EB] focus:outline-none focus:border-[#79D9B4]" type="text" value="Authorization"/>
+<input class="w-full min-w-0 box-border h-[32px] px-2.5 rounded-[4px] bg-[#121314] border border-[#303236] font-mono text-[13px] leading-[20px] text-[#A1A5AB] focus:outline-none focus:border-[#79D9B4]" type="text" value="Bearer ••••••••"/>
+</div>
+<button class="inline-flex items-center gap-1 text-[12px] leading-[16px] font-medium text-[#79D9B4] hover:underline" type="button">
+            + Add header
+          </button>
+</div>
+<!-- Tab Content: Parameters (Hidden) -->
+<div class="hidden pt-1 text-[12px] leading-[16px] text-[#A1A5AB]" id="insp-content-params">
+          No query parameters configured.
+        </div>
+<!-- Tab Content: Body (Hidden) -->
+<div class="hidden pt-1 text-[12px] leading-[16px] text-[#A1A5AB]" id="insp-content-body">
+          GET requests do not include a body payload.
+        </div></div>
+<!-- Group: Advanced -->
+<div class="p-4 space-y-3">
+<div class="text-[12px] leading-[16px] font-medium text-[#A1A5AB]">Advanced</div>
+<div>
+<label class="block text-[12px] leading-[16px] text-[#A1A5AB] mb-1">Timeout</label>
+<input class="w-full h-[32px] px-2.5 rounded-[4px] bg-[#121314] border border-[#303236] font-mono text-[13px] leading-[20px] text-[#E8E9EB] focus:outline-none focus:border-[#79D9B4]" type="text" value="10000ms"/>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-[12px] leading-[16px] text-[#A1A5AB]">Follow redirects</span>
+<button aria-checked="false" class="w-8 h-4 rounded-full bg-[#121314] border border-[#303236] relative transition-colors" role="switch" type="button">
+<span class="block w-2.5 h-2.5 rounded-full bg-[#A1A5AB] translate-x-0.5 transition-transform"></span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+<!-- COMPACT BOTTOM STATUS BAR (24px) -->
+<footer class="h-[24px] shrink-0 bg-[#101112] border-t border-[#303236] px-4 flex items-center justify-between text-[12px] leading-[16px] text-[#A1A5AB]">
+<div class="flex items-center gap-3">
+<span>Local workflow</span>
+<span class="text-[#303236]">•</span>
+<span>4 nodes</span>
+<span class="text-[#303236]">•</span>
+<span class="text-[#79D9B4]">0 validation errors</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-mono text-[12px] leading-[16px]">100%</span>
+</div>
+</footer>
+<script>
+    // Collapsible Node Library categories
+    document.querySelectorAll('.category-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const items = btn.nextElementSibling;
+        const icon = btn.querySelector('.category-chevron');
+        items.classList.toggle('hidden');
+        icon.style.transform = items.classList.contains('hidden') ? 'rotate(-90deg)' : 'rotate(0deg)';
+      });
+    });
+
+    // Inspector tabs
+    document.querySelectorAll('.insp-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.insp-tab').forEach(t => {
+          t.classList.remove('text-[#79D9B4]', 'border-[#79D9B4]', 'font-medium');
+          t.classList.add('text-[#A1A5AB]', 'border-transparent');
+        });
+        tab.classList.add('text-[#79D9B4]', 'border-[#79D9B4]', 'font-medium');
+        tab.classList.remove('text-[#A1A5AB]', 'border-transparent');
+
+        const target = tab.dataset.inspTab;
+        ['params', 'headers', 'body'].forEach(id => {
+          document.getElementById('insp-content-' + id).classList.toggle('hidden', id !== target);
+        });
+      });
+    });
+
+    // Execution panel tabs
+    document.querySelectorAll('.exec-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.exec-tab').forEach(t => {
+          t.classList.remove('text-[#79D9B4]', 'bg-[#202224]', 'font-medium');
+          t.classList.add('text-[#A1A5AB]');
+        });
+        tab.classList.add('text-[#79D9B4]', 'bg-[#202224]', 'font-medium');
+        tab.classList.remove('text-[#A1A5AB]');
+
+        const target = tab.dataset.execTab;
+        ['input', 'output', 'logs', 'errors', 'timeline'].forEach(id => {
+          document.getElementById('exec-content-' + id).classList.toggle('hidden', id !== target);
+        });
+      });
+    });
+
+    // Collapse bottom execution panel
+    const execPanel = document.getElementById('execution-panel');
+    const execBody = document.getElementById('exec-body');
+    const execChevron = document.getElementById('exec-chevron');
+    document.getElementById('toggle-exec-panel').addEventListener('click', () => {
+      const collapsed = execBody.classList.toggle('hidden');
+      execPanel.style.height = collapsed ? '44px' : '220px';
+      execChevron.style.transform = collapsed ? 'rotate(-90deg)' : 'rotate(0deg)';
+    });
+  </script>
+</body></html>

@@ -1,0 +1,69 @@
+{
+  "referenceId": "precision-workspace-r1",
+  "status": "draft-pending-owner-review",
+  "approval": null,
+  "source": "Google Stitch MCP",
+  "projectId": "1277230253246624414",
+  "projectUrl": "https://stitch.withgoogle.com/projects/1277230253246624414",
+  "endpoint": "https://stitch.googleapis.com/mcp",
+  "apiStyle": "V1 screen tools",
+  "retrievedDate": "2026-12-20",
+  "targetViewport": {
+    "width": 1440,
+    "height": 900,
+    "alsoConsideredWidth": 1280
+  },
+  "originalScreen": {
+    "name": "projects/1277230253246624414/screens/e08582c580164ddc8caad47f8b8ff4ec",
+    "htmlFile": "projects/1277230253246624414/files/446ddfa0300b4fdca4e009d688026d23",
+    "imageFile": "projects/1277230253246624414/files/7a8ae5f8c5364aaf8d4cbbeb14df9154"
+  },
+  "refinedScreen": {
+    "name": "projects/1277230253246624414/screens/3ab305d996284446b43a831ab5e06c28",
+    "htmlFile": "projects/1277230253246624414/files/1e84ceebe6ae4716b81f94716cc7c565",
+    "imageFile": "projects/1277230253246624414/files/8256e4ad255347bba235f2ffc8769d9f"
+  },
+  "activePreview": "refined-screen.png",
+  "applicationUnchanged": true,
+  "files": [
+    {
+      "path": "prompt.md",
+      "bytes": 5533,
+      "sha256": "32145897ba64da20fe7ce0618aed50f8fb8463cfa8660e71169f8fd89451a6bd"
+    },
+    {
+      "path": "requested-system.json",
+      "bytes": 839,
+      "sha256": "701134663c1fd6b0dc3ca6a9923235c136825fb0420e4188cd43a0cfb25579de"
+    },
+    {
+      "path": "source.html",
+      "bytes": 36921,
+      "sha256": "ce8922dcff77e0b670021875b8cd0a5907992843a8686f444cd68b1da472c790"
+    },
+    {
+      "path": "screen.png",
+      "bytes": 324909,
+      "sha256": "0ba8049dd989d55463afcc5a8cda6dad43fd51402a31f50bda4215c431833642",
+      "width": 2560,
+      "height": 2048
+    },
+    {
+      "path": "refined-source.html",
+      "bytes": 40321,
+      "sha256": "1a214f3686875974bb575cab6f28ddec08735df40adbdb0e3b1dd18449596c40"
+    },
+    {
+      "path": "refined-screen.png",
+      "bytes": 330440,
+      "sha256": "cfd860a7a78a6a60ab6c3763935643ad75e367b5d9292562b652f68ae1921ba7",
+      "width": 2560,
+      "height": 2048
+    },
+    {
+      "path": "stitch-system-draft.md",
+      "bytes": 9841,
+      "sha256": "91d579148cb350a789588c82b1d4f33bb1f4001a0260dbbadb32d36509a30c61"
+    }
+  ]
+}

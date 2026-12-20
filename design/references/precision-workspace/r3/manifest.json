@@ -1,0 +1,87 @@
+{
+  "referenceId": "precision-workspace-r3",
+  "status": "approved-design-reference",
+  "approval": {
+    "record": "approval.md",
+    "date": "2026-12-20",
+    "by": "Project owner in current conversation",
+    "scope": "r3 desktop visual reference for implementation planning; not implementation execution or rendered regression baseline approval"
+  },
+  "parentReference": "precision-workspace-r2",
+  "projectId": "1277230253246624414",
+  "projectUrl": "https://stitch.withgoogle.com/projects/1277230253246624414",
+  "screen": "projects/1277230253246624414/screens/97d49f8a2f0348688d16043a9709bb53",
+  "retrievedDate": "2026-12-20",
+  "initialRemote": {
+    "htmlFile": "projects/1277230253246624414/files/f90f5a79c69b4005844be64c9ee3d23c",
+    "imageFile": "projects/1277230253246624414/files/e176157dedb34e6684bd2dfb44d6b4b2",
+    "declaredWidth": "2880",
+    "declaredHeight": "2048"
+  },
+  "syncedRemote": {
+    "htmlFile": "projects/1277230253246624414/files/5517482826779571480",
+    "imageFile": "projects/1277230253246624414/files/5517482826779572461",
+    "declaredWidth": "2880",
+    "declaredHeight": "2048",
+    "note": "Stitch metadata retained prior dimensions; downloaded PNG bytes exactly match the verified 1440x900 local capture."
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "activePreview": "desktop-1440x900.png",
+  "activeReferenceHtml": "stitch-reference.html",
+  "captureDerivative": "render-reference.html",
+  "applicationChanged": false,
+  "remoteVerification": {
+    "remoteImageMatchesLocal": true,
+    "remoteUsesLocal24pxPattern": true,
+    "remoteHasOldTexture": false,
+    "remoteTitleCorrect": true
+  },
+  "files": [
+    {
+      "path": "prompt.md",
+      "bytes": 4798,
+      "sha256": "9b4c51c627601581f116670173edf022b06984dc493c48dd70279960c70cb871"
+    },
+    {
+      "path": "requested-system.json",
+      "bytes": 1254,
+      "sha256": "f01961fe598ab75af5e3003392e4e9637fcabd03008c1e8d2f9f70d0f466622e"
+    },
+    {
+      "path": "source.html",
+      "bytes": 42062,
+      "sha256": "27527dc3b37e4582a4786535dc76d4598d1a9d519ccbcc608071c25f7f0d263c"
+    },
+    {
+      "path": "render-reference.html",
+      "bytes": 41430,
+      "sha256": "01c659dc9c387527681186be3f33b4a1ead8ef02abacd47dc54d00ff98c7dc5a"
+    },
+    {
+      "path": "stitch-reference.html",
+      "bytes": 39506,
+      "sha256": "3559c142dfa53f4ba6bdbd2c313eeb67c4634c402c7b0673df3efe3a836a8fd2"
+    },
+    {
+      "path": "desktop-1440x900.png",
+      "bytes": 89978,
+      "sha256": "792044014dab7f521d1c8fb14cb0821a7b522e3dc6f4cf38aa8da4fd5e1b9bf0",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "path": "render-adjustments.json",
+      "bytes": 578,
+      "sha256": "3cb409ab69436028f88379011c3dca9b891467f7712103276c3fff96ac665881"
+    },
+    {
+      "path": "capture-audit.json",
+      "bytes": 985,
+      "sha256": "c79a36da245b20dc62a732a763c94511b522155c1260a25b0a5d7b1d9d52d302"
+    }
+  ]
+}

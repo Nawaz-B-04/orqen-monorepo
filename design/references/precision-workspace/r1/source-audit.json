@@ -1,0 +1,20 @@
+{
+  "requestedColorsPresent": {
+    "#101112": true,
+    "#131415": true,
+    "#171819": true,
+    "#1C1D1F": true,
+    "#E8E9EB": true,
+    "#A1A5AB": true,
+    "#79D9B4": true
+  },
+  "ibmPlexSans": true,
+  "ibmPlexMono": true,
+  "materialFontImport": false,
+  "inlineSvgCount": 30,
+  "onePointFiveStroke": true,
+  "ctrlEnter": true,
+  "caveat": "Static export inspection only; no browser behavior, final contrast or responsive conformance claim.",
+  "minimumDefinedTypeSize": 12,
+  "smallUtilityText": "One 11px plus-sign glyph remains on the condition branch affordance; named text tokens are 12px or larger."
+}

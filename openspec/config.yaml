@@ -1,0 +1,65 @@
+schema: spec-driven
+skillsScope: project
+context: |
+  Product quality and the owner's engineering education are equally important.
+  Default to guided pair programming under AGENTS.md and docs/LEARNING.md: explain concepts and reasoning, create owner coding opportunities and pause at meaningful understanding checkpoints unless the owner explicitly delegates the scope.
+  Guest workflows must not require login. Introduce infrastructure when justified.
+  Frontend is feature-based, without src; workflow engine must be independent of React.
+  Read DESIGN.md and docs/DESIGN-WORKFLOW.md for visual work. Significant UI implementation requires explicit owner-approved local references; existing frontend styling is provisional.
+rules:
+  proposal:
+    - State the current phase, authorized scope and explicit non-goals.
+    - State what the owner will learn and a small first teaching/implementation increment; do not frame delivery speed as the primary objective.
+    - Classify UI impact; for significant UI, identify required design exploration and owner approval without implying it has occurred.
+  specs:
+    - Describe observable behavior with concrete Given/When/Then scenarios, including relevant failures.
+  design:
+    - Include alternatives, trade-offs, data flow, security boundaries and a learning objective.
+    - Include a learning path with prerequisites, unfamiliar concepts, simplest approach and its limitations, rationale/alternatives, a worked example, actual file/data flow and failure/debugging scenarios. Keep teaching plans here, not in observable product behavior specs.
+    - For significant UI, link exact approved local design revisions, approval records, token/component contracts, states and target viewports. Mark missing approval as blocking implementation.
+  tasks:
+    - Keep tasks small and verifiable; include actual verification and a practical learning exercise.
+    - Identify agent demonstration versus owner coding tasks, explain why each step exists, and include a focused understanding checkpoint before the next dependent increment. Never mark owner exercises complete without evidence.
+    - For significant UI, sequence design exploration and explicit approval before coding, then Playwright capture, comparison and owner review before baseline promotion. Never auto-approve designs or baseline updates.
+operations:
+  apply:
+    guidance:
+      - Before significant UI implementation, verify local approved reference paths/revisions and scope against DESIGN.md; missing approval blocks those implementation tasks.
+      - Preserve feature architecture and approved tokens; treat generated code as reference, and never claim visual verification without actual rendered evidence.
+      - Teach before and during the agreed small increment, invite owner coding, ask one useful prediction/explain-back/debug question at a meaningful boundary and wait for the answer before dependent work. Do not silently solve owner-assigned exercises or run through the whole feature unless explicitly delegated.
+      - Explain changed code and actual verification afterward; update docs/LEARNING.md with concepts, exercises and unresolved questions, then stop at the checkpoint. Adapt depth to the owner's responses without inventing their knowledge level.
+  archive:
+    guidance:
+      - For significant UI, report actual visual evidence, deviations and approval status; unresolved design approval or verification must not be presented as complete.
+      - Distinguish implementation completion from learning evidence; record unanswered exercises/open concepts honestly rather than claiming understanding or blocking unrelated work with invented assessments.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

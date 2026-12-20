@@ -1,0 +1,74 @@
+{
+  "referenceId": "editor-exploration-r1-b",
+  "status": "draft",
+  "approval": null,
+  "title": "B — Night Console",
+  "source": "Google Stitch MCP",
+  "projectId": "4956944633559099141",
+  "projectUrl": "https://stitch.withgoogle.com/projects/4956944633559099141",
+  "endpoint": "https://stitch.googleapis.com/mcp",
+  "apiStyle": "V1 screen tools",
+  "retrievedDate": "2026-12-20",
+  "targetViewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "originalScreen": {
+    "id": "3add7a02da6542c3b71cc340bdc60e2b",
+    "width": "2560",
+    "height": "2048",
+    "htmlFile": "projects/4956944633559099141/files/a1c4319f3a06425ca2bd1bc5ca7c0881",
+    "imageFile": "projects/4956944633559099141/files/75f669ddb35a45f696e015695634dcf3"
+  },
+  "designSystemId": "assets/5206cbdc5f874d6096ec1d321506210c",
+  "notes": "Design samples only. Generated size and styles may differ from requested values. No app behavior or visual approval implied.",
+  "refinedScreen": {
+    "id": "projects/4956944633559099141/screens/3947529c38244eaf8292ce88c7bd250a",
+    "width": "2560",
+    "height": "2048",
+    "htmlFile": "projects/4956944633559099141/files/63de66db5848416fa03ada767cf2a8c2",
+    "imageFile": "projects/4956944633559099141/files/965b3a184b924e40ab4daa3c4fded86f"
+  },
+  "activePreview": "refined-screen.png",
+  "files": [
+    {
+      "path": "screen.png",
+      "bytes": 289369,
+      "sha256": "ec4863ac6d959b321299e833af53fb9fb48b68d00997422ef80c8bc5c10a1008",
+      "width": 2560,
+      "height": 2048
+    },
+    {
+      "path": "source.html",
+      "bytes": 30566,
+      "sha256": "fc5c786196fa900d93cb0bf17186dd9051800842324be6e2a70423faa5a64c46"
+    },
+    {
+      "path": "refined-screen.png",
+      "bytes": 311632,
+      "sha256": "3fc885e67ffdb06d059c82c7f8bca02793113460df72c4bca6f9ca8b360ee187",
+      "width": 2560,
+      "height": 2048
+    },
+    {
+      "path": "refined-source.html",
+      "bytes": 31665,
+      "sha256": "39f20e29b194d7e88e70af6e8ff28622fedf7b01eb0f8e95f90c64062ba6ed69"
+    },
+    {
+      "path": "prompt.md",
+      "bytes": 3684,
+      "sha256": "a506ebb9d817efe99ec6c46102e2a4f367956766086c286038dafa195c215901"
+    },
+    {
+      "path": "intended-system.json",
+      "bytes": 1160,
+      "sha256": "09d5d87f08e70406fa2079153b3b5ab9a25eac89ffb75c9a0b47fec6b6b5147b"
+    },
+    {
+      "path": "stitch-system-draft.md",
+      "bytes": 10408,
+      "sha256": "500620398ed41527012c2eec8115e74d8ba38209a7ca6a32b46c0e12c7e24959"
+    }
+  ]
+}

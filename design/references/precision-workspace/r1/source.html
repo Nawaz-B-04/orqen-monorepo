@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Orqen — Customer profile check</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-on-surface": "#303031",
+            "tertiary-fixed": "#ffdbc8",
+            "on-background": "#e3e2e3",
+            "surface-container-highest": "#343536",
+            "on-secondary-container": "#b5b9bf",
+            "on-primary": "#003828",
+            "on-primary-fixed": "#002116",
+            "secondary-fixed": "#dfe3e9",
+            "primary-fixed-dim": "#79d9b4",
+            "on-secondary": "#2c3136",
+            "surface-tint": "#79d9b4",
+            "on-error-container": "#ffdad6",
+            "tertiary": "#ffdcc8",
+            "outline-variant": "#3e4944",
+            "error-container": "#93000a",
+            "on-tertiary": "#502503",
+            "inverse-primary": "#006c50",
+            "surface-dim": "#121314",
+            "primary-fixed": "#95f5cf",
+            "secondary-container": "#45494f",
+            "on-surface": "#e3e2e3",
+            "surface-variant": "#343536",
+            "on-primary-container": "#005f46",
+            "inverse-surface": "#e3e2e3",
+            "secondary-fixed-dim": "#c3c7cd",
+            "secondary": "#c3c7cd",
+            "surface-container-high": "#292a2b",
+            "primary-container": "#79d9b4",
+            "surface-container-lowest": "#0d0e0f",
+            "primary": "#95f6cf",
+            "on-tertiary-fixed-variant": "#6b3a17",
+            "tertiary-container": "#ffb78a",
+            "on-secondary-fixed-variant": "#43474c",
+            "outline": "#88938d",
+            "on-primary-fixed-variant": "#00513c",
+            "surface-container-low": "#1b1c1d",
+            "surface-bright": "#39393a",
+            "background": "#121314",
+            "error": "#ffb4ab",
+            "surface-container": "#1f2021",
+            "on-error": "#690005",
+            "tertiary-fixed-dim": "#ffb78a",
+            "on-secondary-fixed": "#181c21",
+            "on-tertiary-container": "#7a4622",
+            "surface": "#121314",
+            "on-surface-variant": "#bdc9c2",
+            "on-tertiary-fixed": "#311300"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "1.5rem",
+            "space-md": "0.75rem",
+            "margin": "1rem",
+            "gutter": "0.5rem",
+            "space-lg": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "panel-heading": ["IBM Plex Sans"],
+            "workflow-title": ["IBM Plex Sans"],
+            "node-title": ["IBM Plex Sans"],
+            "mono-default": ["IBM Plex Mono"],
+            "label-strong": ["IBM Plex Sans"],
+            "label-secondary": ["IBM Plex Sans"],
+            "mono-compact": ["IBM Plex Mono"],
+            "mono-method": ["IBM Plex Mono"],
+            "body-default": ["IBM Plex Sans"]
+          },
+          "fontSize": {
+            "panel-heading": ["13px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "workflow-title": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "node-title": ["13px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "mono-default": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-strong": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "label-secondary": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "mono-compact": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "mono-method": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "body-default": ["13px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      user-select: none;
+    }
+    .canvas-dot-grid {
+      background-image: radial-gradient(rgba(189, 201, 194, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #343536;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #45494f;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-default text-body-default h-screen w-screen overflow-hidden flex flex-col select-none">
+<!-- TWO-TIER COMPACT TOP HEADER -->
+<header class="shrink-0 bg-surface-container-low dark:bg-surface-container-low z-20">
+<!-- Tier 1: Top App Navigation (36px) -->
+<div class="h-9 flex justify-between items-center w-full px-space-lg border-b border-outline-variant dark:border-outline-variant">
+<div class="flex items-center gap-space-md">
+<span class="font-workflow-title text-workflow-title text-on-surface dark:text-on-surface tracking-tight">Orqen</span>
+<span class="text-outline-variant">/</span>
+<nav class="flex items-center gap-space-sm">
+<a class="text-primary dark:text-primary font-label-strong text-label-strong px-space-xs py-0.5 rounded-lg hover:bg-surface-container-high transition-colors" href="#">Workflows</a>
+<span class="text-on-surface-variant font-label-secondary text-label-secondary">/</span>
+<span class="font-label-strong text-label-strong text-on-surface">Customer profile check</span>
+</nav>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-secondary text-label-secondary text-on-surface-variant">Browser runtime</span>
+</div>
+</div>
+<!-- Tier 2: Workflow Toolbar (40px) -->
+<div class="h-10 flex justify-between items-center w-full px-space-lg border-b border-outline-variant dark:border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-lg bg-surface-container border border-outline-variant font-label-secondary text-label-secondary text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          Local draft
+        </span>
+<div class="h-4 w-px bg-outline-variant mx-space-xs"></div>
+<button class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-[0.98] transition-all duration-150" title="Undo" type="button">
+<span class="material-symbols-outlined text-[18px] leading-none">undo</span>
+</button>
+<button class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-[0.98] transition-all duration-150" title="Redo" type="button">
+<span class="material-symbols-outlined text-[18px] leading-none">redo</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="relative p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface active:scale-[0.98] transition-all duration-150" title="Notifications" type="button">
+<span class="material-symbols-outlined text-[18px] leading-none">notifications</span>
+</button>
+<button class="h-8 px-space-md rounded-lg bg-surface-container border border-outline-variant font-label-strong text-label-strong text-on-surface hover:bg-surface-container-high active:scale-[0.98] transition-all duration-150" type="button">
+          Export
+        </button>
+<button class="h-8 px-space-md rounded-lg bg-primary-container text-on-primary font-label-strong text-label-strong flex items-center gap-1.5 hover:bg-primary active:scale-[0.98] transition-all duration-150" id="run-workflow-btn" type="button">
+<span class="material-symbols-outlined text-[16px] leading-none" style="font-variation-settings: 'FILL' 1, 'wght' 400;">play_arrow</span>
+<span>Run workflow</span>
+<span class="ml-1 px-1 py-0.5 rounded bg-on-primary/15 font-mono-compact text-mono-compact text-on-primary">Ctrl+Enter</span>
+</button>
+</div>
+</div>
+</header>
+<!-- MAIN WORKSPACE BODY -->
+<div class="flex-1 flex min-h-0 overflow-hidden">
+<!-- LEFT SEARCHABLE NODE LIBRARY (192px) -->
+<aside class="w-48 shrink-0 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant dark:border-outline-variant flex flex-col h-full">
+<div class="px-space-sm pt-space-md pb-space-sm border-b border-outline-variant">
+<div class="flex items-center justify-between mb-space-sm px-space-xs">
+<h2 class="font-panel-heading text-panel-heading text-on-surface">Node Library</h2>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full h-7 pl-7 pr-7 rounded-lg bg-surface-container border border-outline-variant font-label-secondary text-label-secondary text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container transition-colors" placeholder="Search nodes" type="text"/>
+<span class="absolute right-2 top-1/2 -translate-y-1/2 font-mono-compact text-mono-compact text-on-surface-variant">/</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-space-sm py-space-sm space-y-space-xs">
+<!-- Category: Triggers -->
+<div class="node-category">
+<button class="category-toggle w-full flex items-center justify-between px-space-xs py-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button">
+<span class="font-label-strong text-label-strong">Triggers</span>
+<span class="material-symbols-outlined text-[16px] transition-transform duration-150">expand_more</span>
+</button>
+<div class="category-items mt-space-xs space-y-space-xs">
+<div class="flex items-start gap-space-sm px-space-sm py-1.5 rounded-lg bg-surface-container/60 border border-transparent hover:border-outline-variant hover:bg-surface-container-high cursor-grab transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0">bolt</span>
+<div class="min-w-0">
+<div class="font-label-strong text-label-strong text-on-surface truncate">Manual trigger</div>
+<div class="font-label-secondary text-label-secondary text-on-surface-variant truncate">Start on demand</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Category: Requests -->
+<div class="node-category">
+<button class="category-toggle w-full flex items-center justify-between px-space-xs py-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button">
+<span class="font-label-strong text-label-strong">Requests</span>
+<span class="material-symbols-outlined text-[16px] transition-transform duration-150">expand_more</span>
+</button>
+<div class="category-items mt-space-xs space-y-space-xs">
+<div class="flex items-start gap-space-sm px-space-sm py-1.5 rounded-lg bg-surface-container/60 border border-transparent hover:border-outline-variant hover:bg-surface-container-high cursor-grab transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0">http</span>
+<div class="min-w-0">
+<div class="font-label-strong text-label-strong text-on-surface truncate">HTTP request</div>
+<div class="font-label-secondary text-label-secondary text-on-surface-variant truncate">REST / JSON call</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Category: Logic -->
+<div class="node-category">
+<button class="category-toggle w-full flex items-center justify-between px-space-xs py-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button">
+<span class="font-label-strong text-label-strong">Logic</span>
+<span class="material-symbols-outlined text-[16px] transition-transform duration-150">expand_more</span>
+</button>
+<div class="category-items mt-space-xs space-y-space-xs">
+<div class="flex items-start gap-space-sm px-space-sm py-1.5 rounded-lg bg-surface-container/60 border border-transparent hover:border-outline-variant hover:bg-surface-container-high cursor-grab transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0">alt_route</span>
+<div class="min-w-0">
+<div class="font-label-strong text-label-strong text-on-surface truncate">Condition</div>
+<div class="font-label-secondary text-label-secondary text-on-surface-variant truncate">Branch true / false</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Category: Data -->
+<div class="node-category">
+<button class="category-toggle w-full flex items-center justify-between px-space-xs py-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button">
+<span class="font-label-strong text-label-strong">Data</span>
+<span class="material-symbols-outlined text-[16px] transition-transform duration-150">expand_more</span>
+</button>
+<div class="category-items mt-space-xs space-y-space-xs">
+<div class="flex items-start gap-space-sm px-space-sm py-1.5 rounded-lg bg-surface-container/60 border border-transparent hover:border-outline-variant hover:bg-surface-container-high cursor-grab transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0">database</span>
+<div class="min-w-0">
+<div class="font-label-strong text-label-strong text-on-surface truncate">Transform</div>
+<div class="font-label-secondary text-label-secondary text-on-surface-variant truncate">Map &amp; pick fields</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Category: Utilities -->
+<div class="node-category">
+<button class="category-toggle w-full flex items-center justify-between px-space-xs py-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button">
+<span class="font-label-strong text-label-strong">Utilities</span>
+<span class="material-symbols-outlined text-[16px] transition-transform duration-150">expand_more</span>
+</button>
+<div class="category-items mt-space-xs space-y-space-xs">
+<div class="flex items-start gap-space-sm px-space-sm py-1.5 rounded-lg bg-surface-container/60 border border-transparent hover:border-outline-variant hover:bg-surface-container-high cursor-grab transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0">build</span>
+<div class="min-w-0">
+<div class="font-label-strong text-label-strong text-on-surface truncate">Delay</div>
+<div class="font-label-secondary text-label-secondary text-on-surface-variant truncate">Pause execution</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- CENTER WORKFLOW CANVAS + BOTTOM EXECUTION PANEL -->
+<div class="flex-1 flex flex-col min-w-0 min-h-0">
+<!-- CENTRAL WORKFLOW CANVAS -->
+<main class="flex-1 relative bg-surface canvas-dot-grid overflow-hidden flex items-center justify-center">
+<!-- Centered 2x2 Serpentine Graph Container (540x280) -->
+<div class="relative w-[540px] h-[280px]">
+<!-- SVG Elbow Connectors with Arrowheads -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" fill="none" viewbox="0 0 540 280">
+<defs>
+<marker id="arrow-muted" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 1 2 L 8 5 L 1 8 z" fill="#88938d"></path>
+</marker>
+<marker id="arrow-primary" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 1 2 L 8 5 L 1 8 z" fill="#79d9b4"></path>
+</marker>
+</defs>
+<!-- 1. Manual trigger (right: x=196, y=58) -> Fetch profile (left: x=320, y=58) -->
+<path d="M 196 58 L 314 58" marker-end="url(#arrow-muted)" stroke="#88938d" stroke-width="1.5"></path>
+<!-- 2. Fetch profile (bottom: x=408, y=104) -> Pick fields (top: x=408, y=166) -->
+<path d="M 408 104 L 408 160" marker-end="url(#arrow-primary)" stroke="#79d9b4" stroke-width="1.5"></path>
+<!-- 3. Pick fields (left: x=320, y=214) -> Is active? (right: x=196, y=214) -->
+<path d="M 320 214 L 202 214" marker-end="url(#arrow-muted)" stroke="#88938d" stroke-width="1.5"></path>
+</svg>
+<!-- NODE 1: Manual trigger (Top-Left) -->
+<div class="absolute left-[20px] top-[16px] w-[176px] rounded-[6px] bg-surface-container border border-outline-variant p-space-md hover:border-outline transition-colors">
+<div class="flex items-center justify-between gap-space-xs mb-1.5">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0">bolt</span>
+<span class="font-node-title text-node-title text-on-surface truncate">Manual trigger</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-secondary text-label-secondary">
+<span class="inline-flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Success
+              </span>
+<span class="font-mono-compact text-mono-compact text-on-surface-variant">2ms</span>
+</div>
+<!-- Output Port -->
+<div class="absolute -right-[5px] top-[42px] w-2.5 h-2.5 rounded-full bg-surface-container border border-outline"></div>
+</div>
+<!-- NODE 2: Fetch profile (Top-Right, SELECTED) -->
+<div class="absolute left-[320px] top-[16px] w-[176px] rounded-[6px] bg-surface-container border border-primary-container p-space-md">
+<div class="flex items-center justify-between gap-space-xs mb-1.5">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0">http</span>
+<span class="font-node-title text-node-title text-on-surface truncate">Fetch profile</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high font-mono-method text-mono-method text-primary">GET</span>
+</div>
+<div class="flex items-center justify-between font-label-secondary text-label-secondary">
+<span class="inline-flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Success
+              </span>
+<span class="font-mono-compact text-mono-compact text-on-surface-variant">798ms</span>
+</div>
+<!-- Input Port (Left) -->
+<div class="absolute -left-[5px] top-[42px] w-2.5 h-2.5 rounded-full bg-surface-container border border-primary-container"></div>
+<!-- Output Port (Bottom) -->
+<div class="absolute left-[88px] -translate-x-1/2 -bottom-[5px] w-2.5 h-2.5 rounded-full bg-primary-container border border-primary-container"></div>
+</div>
+<!-- NODE 3: Pick fields (Bottom-Right) -->
+<div class="absolute left-[320px] top-[166px] w-[176px] rounded-[6px] bg-surface-container border border-outline-variant p-space-md hover:border-outline transition-colors">
+<div class="flex items-center justify-between gap-space-xs mb-1.5">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0">database</span>
+<span class="font-node-title text-node-title text-on-surface truncate">Pick fields</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-secondary text-label-secondary">
+<span class="inline-flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Success
+              </span>
+<span class="font-mono-compact text-mono-compact text-on-surface-variant">12ms</span>
+</div>
+<!-- Input Port (Top) -->
+<div class="absolute left-[88px] -translate-x-1/2 -top-[5px] w-2.5 h-2.5 rounded-full bg-surface-container border border-outline"></div>
+<!-- Output Port (Left) -->
+<div class="absolute -left-[5px] top-[48px] w-2.5 h-2.5 rounded-full bg-surface-container border border-outline"></div>
+</div>
+<!-- NODE 4: Is active? (Bottom-Left) -->
+<div class="absolute left-[20px] top-[166px] w-[176px] rounded-[6px] bg-surface-container border border-outline-variant p-space-md hover:border-outline transition-colors">
+<div class="flex items-center justify-between gap-space-xs mb-1.5">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0">alt_route</span>
+<span class="font-node-title text-node-title text-on-surface truncate">Is active?</span>
+</div>
+</div>
+<div class="flex items-center justify-between font-label-secondary text-label-secondary mb-2">
+<span class="inline-flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Success
+              </span>
+<span class="font-mono-compact text-mono-compact text-on-surface-variant">30ms</span>
+</div>
+<!-- Branch Ports -->
+<div class="flex items-center justify-between pt-1.5 border-t border-outline-variant/60 font-mono-compact text-mono-compact">
+<div class="flex items-center gap-1 text-primary">
+<span>true</span>
+<span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full border border-dashed border-primary-container text-primary text-[11px] leading-none">+</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span>false</span>
+<span class="w-2 h-2 rounded-full bg-surface-container-high border border-outline"></span>
+</div>
+</div>
+<!-- Input Port (Right) -->
+<div class="absolute -right-[5px] top-[48px] w-2.5 h-2.5 rounded-full bg-surface-container border border-outline"></div>
+</div>
+</div>
+</main>
+<!-- COLLAPSIBLE BOTTOM EXECUTION PANEL (~200px) -->
+<section class="h-[200px] shrink-0 bg-surface-container-low border-t border-outline-variant flex flex-col" id="execution-panel">
+<!-- Drag Divider -->
+<div class="h-1 w-full cursor-row-resize hover:bg-primary-container/40 transition-colors"></div>
+<!-- Execution Header -->
+<div class="h-9 px-space-lg flex items-center justify-between border-b border-outline-variant shrink-0">
+<div class="flex items-center gap-space-md">
+<button class="flex items-center gap-1 text-on-surface hover:text-primary transition-colors" id="toggle-exec-panel" type="button">
+<span class="material-symbols-outlined text-[16px]" id="exec-chevron">expand_more</span>
+<span class="font-panel-heading text-panel-heading">Last execution</span>
+</button>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-primary-container/15 text-primary font-label-strong text-label-strong">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+              Success
+            </span>
+<span class="font-mono-compact text-mono-compact text-on-surface-variant">HTTP 200 OK</span>
+<span class="font-mono-compact text-mono-compact text-on-surface-variant">842ms total</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="exec-tab px-space-sm py-1 rounded-lg font-label-strong text-label-strong text-primary bg-surface-container-high" data-exec-tab="output" type="button">Output</button>
+<button class="exec-tab px-space-sm py-1 rounded-lg font-label-secondary text-label-secondary text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" data-exec-tab="logs" type="button">Logs</button>
+<button class="exec-tab px-space-sm py-1 rounded-lg font-label-secondary text-label-secondary text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" data-exec-tab="errors" type="button">Errors</button>
+</div>
+</div>
+<!-- Execution Body -->
+<div class="flex-1 flex min-h-0 overflow-hidden" id="exec-body">
+<!-- Step List on Left -->
+<div class="w-48 shrink-0 border-r border-outline-variant overflow-y-auto py-space-xs px-space-xs space-y-0.5">
+<div class="flex items-center justify-between px-space-sm py-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high cursor-pointer">
+<span class="font-label-secondary text-label-secondary truncate">Trigger</span>
+<span class="font-mono-compact text-mono-compact">2ms</span>
+</div>
+<div class="flex items-center justify-between px-space-sm py-1 rounded-lg bg-surface-container-high text-on-surface cursor-pointer">
+<span class="font-label-strong text-label-strong text-primary truncate">Fetch profile</span>
+<span class="font-mono-compact text-mono-compact text-on-surface-variant">798ms</span>
+</div>
+<div class="flex items-center justify-between px-space-sm py-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high cursor-pointer">
+<span class="font-label-secondary text-label-secondary truncate">Pick fields</span>
+<span class="font-mono-compact text-mono-compact">12ms</span>
+</div>
+<div class="flex items-center justify-between px-space-sm py-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high cursor-pointer">
+<span class="font-label-secondary text-label-secondary truncate">Is active?</span>
+<span class="font-mono-compact text-mono-compact">30ms</span>
+</div>
+</div>
+<!-- Output Tab Content -->
+<div class="flex-1 overflow-y-auto p-space-md font-mono-default text-mono-default" id="exec-content-output">
+<div class="grid grid-cols-[24px_1fr] gap-x-space-md leading-5">
+<span class="text-right text-outline select-none">1</span>
+<span class="text-on-surface">{</span>
+<span class="text-right text-outline select-none">2</span>
+<span class="pl-4"><span class="text-primary">"id"</span><span class="text-on-surface-variant">: </span><span class="text-tertiary-fixed-dim">42</span><span class="text-on-surface-variant">,</span></span>
+<span class="text-right text-outline select-none">3</span>
+<span class="pl-4"><span class="text-primary">"name"</span><span class="text-on-surface-variant">: </span><span class="text-on-surface">"Alex Morgan"</span><span class="text-on-surface-variant">,</span></span>
+<span class="text-right text-outline select-none">4</span>
+<span class="pl-4"><span class="text-primary">"active"</span><span class="text-on-surface-variant">: </span><span class="text-primary-container">true</span></span>
+<span class="text-right text-outline select-none">5</span>
+<span class="text-on-surface">}</span>
+</div>
+</div>
+<!-- Logs Tab Content (Hidden by default) -->
+<div class="hidden flex-1 overflow-y-auto p-space-md font-mono-compact text-mono-compact space-y-1" id="exec-content-logs">
+<div class="flex gap-space-md"><span class="text-outline">14:22:01.104</span><span class="text-on-surface-variant">[Trigger] Manual trigger started</span></div>
+<div class="flex gap-space-md"><span class="text-outline">14:22:01.106</span><span class="text-primary">[Fetch profile] GET https://api.example.com/profile → 200 OK (798ms)</span></div>
+<div class="flex gap-space-md"><span class="text-outline">14:22:01.904</span><span class="text-on-surface-variant">[Pick fields] Mapped 3 keys (12ms)</span></div>
+<div class="flex gap-space-md"><span class="text-outline">14:22:01.916</span><span class="text-on-surface-variant">[Is active?] Evaluated true (30ms)</span></div>
+</div>
+<!-- Errors Tab Content (Hidden by default) -->
+<div class="hidden flex-1 overflow-y-auto p-space-md font-label-secondary text-label-secondary text-on-surface-variant" id="exec-content-errors">
+            No errors recorded in last execution.
+          </div>
+</div>
+</section>
+</div>
+<!-- RIGHT INSPECTOR (304px) -->
+<aside class="w-[304px] shrink-0 bg-surface-container-low border-l border-outline-variant flex flex-col h-full overflow-y-auto">
+<!-- Inspector Header -->
+<div class="px-space-lg py-space-md border-b border-outline-variant flex items-center justify-between">
+<div>
+<h2 class="font-panel-heading text-panel-heading text-on-surface">Fetch profile</h2>
+<span class="font-label-secondary text-label-secondary text-on-surface-variant">HTTP request</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-primary">http</span>
+</div>
+<!-- Name & Request Config -->
+<div class="p-space-lg space-y-space-md border-b border-outline-variant">
+<div>
+<label class="block font-label-secondary text-label-secondary text-on-surface-variant mb-1">Name</label>
+<input class="w-full h-8 px-space-sm rounded-lg bg-surface-container border border-outline-variant font-body-default text-body-default text-on-surface focus:outline-none focus:border-primary-container transition-colors" type="text" value="Fetch profile"/>
+</div>
+<div>
+<label class="block font-label-secondary text-label-secondary text-on-surface-variant mb-1">Method</label>
+<select class="w-full h-8 px-space-sm rounded-lg bg-surface-container border border-outline-variant font-mono-method text-mono-method text-primary focus:outline-none focus:border-primary-container transition-colors">
+<option selected="">GET</option>
+<option>POST</option>
+<option>PUT</option>
+<option>DELETE</option>
+</select>
+</div>
+<div>
+<label class="block font-label-secondary text-label-secondary text-on-surface-variant mb-1">URL</label>
+<div class="relative flex items-center">
+<input class="w-full h-8 pl-space-sm pr-8 rounded-lg bg-surface-container border border-outline-variant font-mono-compact text-mono-compact text-on-surface focus:outline-none focus:border-primary-container transition-colors" type="text" value="https://api.example.com/profile"/>
+<button class="absolute right-1.5 p-1 rounded text-on-surface-variant hover:text-on-surface" title="Copy URL" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Compact Tabs: Parameters / Headers / Body -->
+<div class="px-space-lg pt-space-sm border-b border-outline-variant flex items-center gap-space-md">
+<button class="insp-tab pb-2 font-label-secondary text-label-secondary text-on-surface-variant hover:text-on-surface border-b-2 border-transparent" data-insp-tab="params" type="button">Parameters</button>
+<button class="insp-tab pb-2 font-label-strong text-label-strong text-primary border-b-2 border-primary-container" data-insp-tab="headers" type="button">Headers</button>
+<button class="insp-tab pb-2 font-label-secondary text-label-secondary text-on-surface-variant hover:text-on-surface border-b-2 border-transparent" data-insp-tab="body" type="button">Body</button>
+</div>
+<!-- Tab Content: Headers -->
+<div class="p-space-lg space-y-space-sm border-b border-outline-variant" id="insp-content-headers">
+<div class="grid grid-cols-[1fr_1fr] gap-space-xs">
+<input class="h-7 px-space-sm rounded-lg bg-surface-container border border-outline-variant font-mono-compact text-mono-compact text-on-surface focus:outline-none focus:border-primary-container" type="text" value="Authorization"/>
+<input class="h-7 px-space-sm rounded-lg bg-surface-container border border-outline-variant font-mono-compact text-mono-compact text-on-surface-variant focus:outline-none focus:border-primary-container" type="text" value="Bearer ••••••••••••"/>
+</div>
+<button class="inline-flex items-center gap-1 font-label-strong text-label-strong text-primary hover:underline" type="button">
+<span class="material-symbols-outlined text-[14px]">add</span>
+          Add header
+        </button>
+</div>
+<!-- Tab Content: Parameters (Hidden) -->
+<div class="hidden p-space-lg border-b border-outline-variant font-label-secondary text-label-secondary text-on-surface-variant" id="insp-content-params">
+        No query parameters configured.
+      </div>
+<!-- Tab Content: Body (Hidden) -->
+<div class="hidden p-space-lg border-b border-outline-variant font-label-secondary text-label-secondary text-on-surface-variant" id="insp-content-body">
+        GET requests do not include a body payload.
+      </div>
+<!-- Timeout & Redirects & CORS Helper -->
+<div class="p-space-lg space-y-space-md">
+<div class="flex items-center justify-between">
+<label class="font-label-secondary text-label-secondary text-on-surface-variant">Timeout</label>
+<input class="w-24 h-7 px-space-sm rounded-lg bg-surface-container border border-outline-variant font-mono-compact text-mono-compact text-on-surface text-right focus:outline-none focus:border-primary-container" type="text" value="10000ms"/>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-secondary text-label-secondary text-on-surface-variant">Follow redirects</span>
+<button aria-checked="false" class="w-8 h-4 rounded-full bg-surface-container-high border border-outline-variant relative transition-colors" role="switch" type="button">
+<span class="block w-2.5 h-2.5 rounded-full bg-on-surface-variant translate-x-0.5 transition-transform"></span>
+</button>
+</div>
+<p class="font-label-secondary text-label-secondary text-on-surface-variant leading-4 pt-space-xs border-t border-outline-variant">
+          Requests execute directly from your browser. Target APIs must allow CORS from this origin.
+        </p>
+</div>
+</aside>
+</div>
+<!-- COMPACT BOTTOM STATUS BAR (24px) -->
+<footer class="h-6 shrink-0 bg-surface-container-lowest border-t border-outline-variant px-space-lg flex items-center justify-between font-label-secondary text-label-secondary text-on-surface-variant">
+<div class="flex items-center gap-space-md">
+<span>Local workflow</span>
+<span class="text-outline-variant">•</span>
+<span>4 nodes</span>
+<span class="text-outline-variant">•</span>
+<span class="text-primary">0 validation errors</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-mono-compact text-mono-compact">100%</span>
+<button class="hover:text-on-surface flex items-center" title="Fit to view" type="button">
+<span class="material-symbols-outlined text-[14px]">fit_screen</span>
+</button>
+</div>
+</footer>
+<script>
+    // Collapsible Node Library categories
+    document.querySelectorAll('.category-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const items = btn.nextElementSibling;
+        const icon = btn.querySelector('.material-symbols-outlined');
+        items.classList.toggle('hidden');
+        icon.style.transform = items.classList.contains('hidden') ? 'rotate(-90deg)' : 'rotate(0deg)';
+      });
+    });
+
+    // Inspector tabs
+    document.querySelectorAll('.insp-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.insp-tab').forEach(t => {
+          t.classList.remove('text-primary', 'border-primary-container', 'font-label-strong', 'text-label-strong');
+          t.classList.add('text-on-surface-variant', 'border-transparent', 'font-label-secondary', 'text-label-secondary');
+        });
+        tab.classList.add('text-primary', 'border-primary-container', 'font-label-strong', 'text-label-strong');
+        tab.classList.remove('text-on-surface-variant', 'border-transparent', 'font-label-secondary', 'text-label-secondary');
+
+        const target = tab.dataset.inspTab;
+        ['params', 'headers', 'body'].forEach(id => {
+          document.getElementById('insp-content-' + id).classList.toggle('hidden', id !== target);
+        });
+      });
+    });
+
+    // Execution panel tabs
+    document.querySelectorAll('.exec-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.exec-tab').forEach(t => {
+          t.classList.remove('text-primary', 'bg-surface-container-high', 'font-label-strong', 'text-label-strong');
+          t.classList.add('text-on-surface-variant', 'font-label-secondary', 'text-label-secondary');
+        });
+        tab.classList.add('text-primary', 'bg-surface-container-high', 'font-label-strong', 'text-label-strong');
+        tab.classList.remove('text-on-surface-variant', 'font-label-secondary', 'text-label-secondary');
+
+        const target = tab.dataset.execTab;
+        ['output', 'logs', 'errors'].forEach(id => {
+          document.getElementById('exec-content-' + id).classList.toggle('hidden', id !== target);
+        });
+      });
+    });
+
+    // Collapse bottom execution panel
+    const execPanel = document.getElementById('execution-panel');
+    const execBody = document.getElementById('exec-body');
+    const execChevron = document.getElementById('exec-chevron');
+    document.getElementById('toggle-exec-panel').addEventListener('click', () => {
+      const collapsed = execBody.classList.toggle('hidden');
+      execPanel.style.height = collapsed ? '40px' : '200px';
+      execChevron.textContent = collapsed ? 'chevron_right' : 'expand_more';
+    });
+  </script>
+</body></html>

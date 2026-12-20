@@ -1,0 +1,50 @@
+{
+  "status": "draft-not-approved",
+  "description": "Requested design values, not a claim that generated output conforms.",
+  "canvas": "#F5F2EB",
+  "panel": "#FFFEFA",
+  "text": "#292820",
+  "muted": "#66665A",
+  "border": "#DCD6CA",
+  "action": "#AA4428",
+  "actionText": "#FFFFFF",
+  "success": "#3C704F",
+  "warning": "#8B650E",
+  "error": "#B73838",
+  "font": "Instrument Sans",
+  "mono": "IBM Plex Mono",
+  "typeScale": {
+    "body": "14/20",
+    "navigation": "13/20",
+    "helper": "12/16",
+    "workflowTitle": "16/24 semibold",
+    "nodeTitle": "14/20 semibold",
+    "code": "12/18"
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32
+  ],
+  "sizing": {
+    "toolbar": 60,
+    "palette": 208,
+    "inspector": 336,
+    "resultsPanel": 224,
+    "control": 36,
+    "primaryButton": 40,
+    "iconVisual": 32,
+    "controlRadius": 6,
+    "nodeRadius": 10,
+    "border": 1
+  },
+  "requestedPaletteContrast": {
+    "bodyOnPanel": 14.67,
+    "mutedOnPanel": 5.76,
+    "buttonText": 5.89
+  },
+  "contrastCaveat": "Only the intended color pairs were calculated. Actual exports, all states, text sizes and non-text controls need review."
+}

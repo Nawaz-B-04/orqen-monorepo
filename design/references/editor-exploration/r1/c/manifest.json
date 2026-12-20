@@ -1,0 +1,74 @@
+{
+  "referenceId": "editor-exploration-r1-c",
+  "status": "draft",
+  "approval": null,
+  "title": "C — Warm Workshop",
+  "source": "Google Stitch MCP",
+  "projectId": "886042969484813592",
+  "projectUrl": "https://stitch.withgoogle.com/projects/886042969484813592",
+  "endpoint": "https://stitch.googleapis.com/mcp",
+  "apiStyle": "V1 screen tools",
+  "retrievedDate": "2026-12-20",
+  "targetViewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "originalScreen": {
+    "id": "152fe56fe46f47c9a2363b5b5beb8b81",
+    "width": "2560",
+    "height": "2048",
+    "htmlFile": "projects/886042969484813592/files/029f71d7ffff491f9f5118fc53908108",
+    "imageFile": "projects/886042969484813592/files/8d1ff647fbcd45afa41c658d6f3098c1"
+  },
+  "designSystemId": "assets/b345108bd8ab4bdd932aa24a1f5a71d9",
+  "notes": "Design samples only. Generated size and styles may differ from requested values. No app behavior or visual approval implied.",
+  "refinedScreen": {
+    "id": "projects/886042969484813592/screens/cf509c01a5df4488948ca9c6e43d3756",
+    "width": "2560",
+    "height": "2048",
+    "htmlFile": "projects/886042969484813592/files/9ec54ef5c34342f9a25cac2ea1ea8969",
+    "imageFile": "projects/886042969484813592/files/1f50212687684f5492cb3eebb21374c2"
+  },
+  "activePreview": "refined-screen.png",
+  "files": [
+    {
+      "path": "screen.png",
+      "bytes": 312111,
+      "sha256": "3cc1deaeb1ac10a3f4f5f13ed9accfe57e313cc6098843ab38edcc240c60e538",
+      "width": 2560,
+      "height": 2048
+    },
+    {
+      "path": "source.html",
+      "bytes": 29440,
+      "sha256": "5e5f796c77d796d18f0734b256d3aa4e22075e8fd0da94449859f21a56aa6beb"
+    },
+    {
+      "path": "refined-screen.png",
+      "bytes": 324841,
+      "sha256": "2d91e1d3a2c4c2816d3d7a7859b511a921559e1a3bbd21f29ad726c36dffeb2a",
+      "width": 2560,
+      "height": 2048
+    },
+    {
+      "path": "refined-source.html",
+      "bytes": 30031,
+      "sha256": "2f657a77e050a10801eb8879a3a03f0e74ded378ea65fb421757cabc6dc2088b"
+    },
+    {
+      "path": "prompt.md",
+      "bytes": 3766,
+      "sha256": "834cabf5f65a51d1a7acd0d247e0d3c8da907a97b030ca667d4e32e817f7eef8"
+    },
+    {
+      "path": "intended-system.json",
+      "bytes": 1154,
+      "sha256": "d09a58e73260b2d88256465777d57af380438d1df6c1af386718ede3aa801987"
+    },
+    {
+      "path": "stitch-system-draft.md",
+      "bytes": 8898,
+      "sha256": "12729870fcd17004a16888c9cde7b569260ce75e0253f658904b7ced70c60e56"
+    }
+  ]
+}

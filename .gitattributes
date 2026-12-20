@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+# Preserve exported reference bytes so recorded source hashes survive checkout.
+design/references/**/*.html -text

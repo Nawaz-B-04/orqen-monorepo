@@ -1,0 +1,65 @@
+{
+  "referenceId": "precision-workspace-r2",
+  "status": "draft-pending-owner-review",
+  "approval": null,
+  "parentReference": "precision-workspace-r1",
+  "source": "Google Stitch MCP plus sanitized local static capture",
+  "projectId": "1277230253246624414",
+  "projectUrl": "https://stitch.withgoogle.com/projects/1277230253246624414",
+  "screen": "projects/1277230253246624414/screens/c4256cb542fa4b03ac1281e1f1bb0a57",
+  "htmlFile": "projects/1277230253246624414/files/3740349bfe0f45f995a15ec66d4e6f70",
+  "imageFile": "projects/1277230253246624414/files/c57af253827d420e9e7cc66396086106",
+  "retrievedDate": "2026-12-20",
+  "targetViewport": {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "activePreview": "desktop-1440x900.png",
+  "rawExport": "stitch-export.png",
+  "localDerivative": "render-reference.html",
+  "adjustments": "render-adjustments.json",
+  "applicationChanged": false,
+  "notes": "Owner requested refinement, not final design approval. Static capture does not verify interaction or resizing.",
+  "files": [
+    {
+      "path": "prompt.md",
+      "bytes": 5110,
+      "sha256": "430632167ddf80c02d3de640ef0ca981b65d0a12414289f86e9bbbe0af4b623b"
+    },
+    {
+      "path": "requested-system.json",
+      "bytes": 1228,
+      "sha256": "1d9d2535b50ebe636fd6da6f142829e1e30efd533008781b25b531bfcabcb63e"
+    },
+    {
+      "path": "source.html",
+      "bytes": 38293,
+      "sha256": "1843dde7f7a67b3c1e028f0f73b1fbc719d6195c4eceeef7d8f624c40e39052c"
+    },
+    {
+      "path": "stitch-export.png",
+      "bytes": 351831,
+      "sha256": "c8983de257aa471d7d0480a53af05c6ff178a36ad36122e822cca42bdf769b76",
+      "width": 2880,
+      "height": 2048
+    },
+    {
+      "path": "render-reference.html",
+      "bytes": 35616,
+      "sha256": "ba08fd843f38d08426773b6ee8564c19356756159d670ba135a42bea994a539c"
+    },
+    {
+      "path": "desktop-1440x900.png",
+      "bytes": 93304,
+      "sha256": "ebb7a8a5f3b936c8ac7c66e22c736dc6ee2575057aa71a80c81307894b28115b",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "path": "render-adjustments.json",
+      "bytes": 494,
+      "sha256": "3ca1fbd537be4dcd542d08c2441fc04c62ca52519418adb5c1cb67813a38de24"
+    }
+  ]
+}

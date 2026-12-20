@@ -1,0 +1,17 @@
+{
+  "name": "orqen-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.30.1",
+  "engines": { "node": ">=24.16.0 <25" },
+  "scripts": {
+    "dev": "pnpm --filter @orqen/web dev",
+    "build": "pnpm --filter @orqen/web build",
+    "start": "pnpm --filter @orqen/web start",
+    "lint": "pnpm --filter @orqen/web lint",
+    "typecheck": "pnpm --filter @orqen/web typecheck",
+    "spec:validate": "openspec validate --all --strict",
+    "spec": "openspec"
+  },
+  "devDependencies": { "@fission-ai/openspec": "2.4.1" }
+}

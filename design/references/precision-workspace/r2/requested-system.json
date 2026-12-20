@@ -1,0 +1,64 @@
+{
+  "status": "draft-pending-owner-review",
+  "parentReference": "precision-workspace-r1",
+  "targetViewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "type": {
+    "interface": {
+      "family": "IBM Plex Sans",
+      "size": 13,
+      "lineHeight": 20
+    },
+    "secondary": {
+      "family": "IBM Plex Sans",
+      "size": 12,
+      "lineHeight": 16
+    },
+    "workflowTitle": {
+      "family": "IBM Plex Sans",
+      "size": 14,
+      "lineHeight": 20
+    },
+    "technical": {
+      "family": "IBM Plex Mono",
+      "size": "12–13"
+    }
+  },
+  "colors": {
+    "application": "#101112",
+    "canvas": "#131415",
+    "panels": "#18191B",
+    "nodes": "#202224",
+    "inputs": "#121314",
+    "border": "#303236",
+    "primaryText": "#E8E9EB",
+    "secondaryText": "#A1A5AB",
+    "accent": "#79D9B4"
+  },
+  "nodes": {
+    "width": [
+      220,
+      240
+    ],
+    "radius": 6
+  },
+  "formControls": {
+    "height": 32
+  },
+  "inspectorSections": [
+    "General",
+    "Request",
+    "Advanced"
+  ],
+  "executionTabs": [
+    "Input",
+    "Output",
+    "Logs",
+    "Errors",
+    "Timeline"
+  ],
+  "resizing": "Visible inspector vertical grip and execution dock horizontal grip; collapsible dock",
+  "approval": null
+}

@@ -1,0 +1,74 @@
+{
+  "referenceId": "editor-exploration-r1-a",
+  "status": "draft",
+  "approval": null,
+  "title": "A — Precision Light",
+  "source": "Google Stitch MCP",
+  "projectId": "9267925195496049667",
+  "projectUrl": "https://stitch.withgoogle.com/projects/9267925195496049667",
+  "endpoint": "https://stitch.googleapis.com/mcp",
+  "apiStyle": "V1 screen tools",
+  "retrievedDate": "2026-12-20",
+  "targetViewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "originalScreen": {
+    "id": "0e7e285a78c44b9090a42629873c03d2",
+    "width": "2560",
+    "height": "2048",
+    "htmlFile": "projects/9267925195496049667/files/6c996ff999ee4294bbb1dd0446348815",
+    "imageFile": "projects/9267925195496049667/files/32a2d4db041744cf828431779fdae366"
+  },
+  "designSystemId": "assets/594d121400bb4d93a4f175f7f7bd4163",
+  "notes": "Design samples only. Generated size and styles may differ from requested values. No app behavior or visual approval implied.",
+  "refinedScreen": {
+    "id": "projects/9267925195496049667/screens/69538ce7502f475a9fe3b6012eb0626d",
+    "width": "2560",
+    "height": "2048",
+    "htmlFile": "projects/9267925195496049667/files/4d533c07164e4881b2f871b469962e38",
+    "imageFile": "projects/9267925195496049667/files/58722194388046f180df5d32b878573e"
+  },
+  "activePreview": "refined-screen.png",
+  "files": [
+    {
+      "path": "screen.png",
+      "bytes": 299310,
+      "sha256": "f3a7145235aa5134662ba468328da59395ef5a3ceaf7afc1bc41ca573bdc3fe5",
+      "width": 2560,
+      "height": 2048
+    },
+    {
+      "path": "source.html",
+      "bytes": 28428,
+      "sha256": "7d96d21d4c0bd5547a6fe3d9206524b9d5310090380a87887971d34cf8b178a3"
+    },
+    {
+      "path": "refined-screen.png",
+      "bytes": 307093,
+      "sha256": "7be40222a6f674e231e205cb09ba29e159905d93fca13876c5c60c9d05025bf7",
+      "width": 2560,
+      "height": 2048
+    },
+    {
+      "path": "refined-source.html",
+      "bytes": 28096,
+      "sha256": "a596be4d5c46b9f4824fa5d323e50580ad57cbf40032a0d343bfc040622e72e3"
+    },
+    {
+      "path": "prompt.md",
+      "bytes": 3671,
+      "sha256": "d78f5fe70ea7673c9dc98e301aada2a03383295cbe1238a813a35131b179bed9"
+    },
+    {
+      "path": "intended-system.json",
+      "bytes": 1152,
+      "sha256": "a899a3f57ef8c8cc400c163ccbf0f6097a8354983a40212cfdf2df76ae31e910"
+    },
+    {
+      "path": "stitch-system-draft.md",
+      "bytes": 10075,
+      "sha256": "5003ab34598a8298b69aca171a170e413195bdb208c7fd778916796a10fb2dea"
+    }
+  ]
+}

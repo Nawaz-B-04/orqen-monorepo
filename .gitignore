@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.npm-cache/
+.pnpm-store/
+*.tsbuildinfo
+.env*
+!.env.example
+coverage/
+*.log

@@ -1,0 +1,56 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "scale": 1
+  },
+  "bodySize": {
+    "width": 1440,
+    "height": 900
+  },
+  "inspectorWidth": 320,
+  "inspectorControlOverflow": [],
+  "grid": {
+    "color": "rgb(19, 20, 21)",
+    "size": "24px 24px",
+    "image": "local-svg-pattern"
+  },
+  "libraryRows": [
+    {
+      "border": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "draggable": true
+    },
+    {
+      "border": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "draggable": true
+    },
+    {
+      "border": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "draggable": true
+    },
+    {
+      "border": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "draggable": true
+    },
+    {
+      "border": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "draggable": true
+    }
+  ],
+  "nodeWidths": [
+    224,
+    224,
+    224,
+    224
+  ],
+  "workflowTitleSize": "14px",
+  "loadedFontFamilies": [
+    "IBM Plex Mono",
+    "IBM Plex Sans"
+  ]
+}
