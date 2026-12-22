@@ -1,11 +1,20 @@
 # Tasks
 
-Implementation is pending owner review. Complete one learning slice at a time; stop at its checkpoint. Owner exercises remain pending unless attempted or explicitly delegated.
+The owner approved the first tokens/fonts/header slice, including font packages. On 2026-12-21 they explicitly deferred Playwright setup; keep later verification-tool tasks pending and do not claim Playwright checks. Complete one learning slice at a time; stop at its checkpoint. Owner exercises remain pending unless attempted or explicitly delegated.
+
+## 0. Owner-selected Tailwind/shadcn migration before practice
+
+The owner selected this direction after the initial CSS Module demonstration. Completed tasks below remain historical evidence; they do not establish that this migration is done. Complete this small migration before the owner's still-pending title/status exercise. Playwright remains deferred; do not install it under these tasks.
+
+- [x] 0.1 Agent: resolve/pin Tailwind, the appropriate single Next build adapter, cn utilities, CVA and the reviewed shadcn Button source/dependencies; document exact choices/commands and verify package compatibility and lockfile installation.
+- [x] 0.2 Agent: demonstrate a CSS-to-utility/token example, wire Tailwind and migrate only the existing Button/header with preserved public props, approved dimensions/colors/fonts, disabled explanation and responsive containment; verify token mapping plus lint, typecheck and build before removing unused CSS Modules.
+- [x] 0.3 Agent: inspect the actual migrated guest page at the three agreed viewports using available-browser checks while Playwright is deferred; compare with r3/prior header evidence, document reset/default-style differences and confirm owner practice was not implemented.
+- [x] 0.4 Together: update design/lesson/progress records with actual migration evidence and give the owner the simplified Tailwind title exercise; verify current instructions match code and stop for their response before dependent layout work.
 
 ## 1. Tokens, fonts and header
 
-- [ ] 1.1 Agent: confirm implementation approval, r3 reference integrity and proposed font/icon/Playwright dependency scope before installation; record approved versions and commands in progress notes.
-- [ ] 1.2 Agent: explain semantic tokens and font metrics, demonstrate a small typed control and header structure, then implement only the agreed token/font/header slice; verify locally loaded IBM Plex families, header sizing, lint, typecheck and production build.
+- [x] 1.1 Agent: confirm implementation approval, r3 reference integrity and proposed font/icon/Playwright dependency scope before installation; record approved versions and commands in progress notes.
+- [x] 1.2 Agent: explain semantic tokens and font metrics, demonstrate a small typed control and header structure, then implement only the agreed token/font/header slice; verify locally loaded IBM Plex families, header sizing, lint, typecheck and production build.
 - [ ] 1.3 Owner: write the adjacent workflow title/status component using the demonstrated pattern; verify its rendered result and explain the chosen token roles, or record explicit delegation without claiming an exercise was completed.
 - [ ] 1.4 Together: review changed files, actual verification and one failure case; update progress/learning records and wait for the owner's checkpoint response before the next slice.
 

@@ -8,7 +8,8 @@ The owner has approved Precision Workspace r3, but the application still renders
 - Render toolbar, flat categorized library, canvas area, inspector, execution dock and status bar. Use explicitly labeled sample graph/configuration/output as a visual specimen, not a running engine.
 - Add accessible panel toggles and execution collapse/expand; constrain scrolling and form widths. Keep narrow-window access usable without new mobile mockups or full mobile graph editing.
 - Establish the approved semantic CSS tokens and minimal reusable controls; propose self-hosted IBM Plex fonts, Phosphor icons and Playwright development tooling, pending implementation-plan approval and version checks.
-- Teach in gated slices. First slice: tokens/fonts and header composition. Agent demonstrates one small component; owner writes a sibling component, receives feedback and answers a sizing/state question before dependent work.
+- Owner-selected styling revision: migrate the initial CSS Module header/Button to Tailwind with the existing semantic tokens. Adopt shadcn components selectively, beginning with a reviewed Button implementation fitted to Orqen; add complex controls only when needed. Preserve approved typography, dimensions, semantics and local font assets. Resolve compatible tooling/dependency versions before installation; this planning revision installs nothing.
+- Teach in gated slices. The first CSS Module example is historical evidence, not the future styling direction. Migrate styling before resuming owner title/status practice; explain utilities as ordinary CSS and review the source of adopted controls. Owner practice remains pending and must not be silently completed.
 - Non-goals: adding/moving/connecting/deleting nodes, drag behavior, editable workflow configuration, HTTP calls, persistence, authentication, email, panel drag-resizing, light theme and production deployment. Disabled future actions must not imply working functionality.
 
 ## Capabilities

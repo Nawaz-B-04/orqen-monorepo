@@ -1,0 +1,291 @@
+{
+  "tool": "Installed Chrome via temporary Node/CDP helper, not Playwright",
+  "browser": "Chrome/159.0.8154.58",
+  "node": "v24.16.0",
+  "route": "http://127.0.0.1:3100/",
+  "state": "Tailwind/shadcn header migration; title/status placeholders; existing starter body",
+  "worktree": "Uncommitted feature slice based on 3bfe85d",
+  "comparison": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "priorHeaderHeight": 76,
+      "currentHeaderHeight": 76,
+      "heightDifference": 0
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "priorHeaderHeight": 76,
+      "currentHeaderHeight": 76,
+      "heightDifference": 0
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "priorHeaderHeight": 125,
+      "currentHeaderHeight": 125,
+      "heightDifference": 0
+    }
+  ],
+  "evidence": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "bodyFont": "\"IBM Plex Sans\", Arial, sans-serif",
+      "bodySize": "13px",
+      "bodyLineHeight": "20px",
+      "appBackground": "rgb(16, 17, 18)",
+      "headerRows": [
+        {
+          "left": 0,
+          "right": 1425,
+          "height": 36,
+          "background": "rgb(16, 17, 18)"
+        },
+        {
+          "left": 0,
+          "right": 1425,
+          "height": 40,
+          "background": "rgb(24, 25, 27)"
+        }
+      ],
+      "headerHeight": 76,
+      "workflowTitleSize": "14px",
+      "buttons": [
+        {
+          "text": "Export",
+          "disabled": true,
+          "type": "button",
+          "fontSize": "12px",
+          "radius": "4px",
+          "background": "rgb(18, 19, 20)",
+          "color": "rgb(232, 233, 235)",
+          "left": 1236.859375,
+          "right": 1299.21875,
+          "height": 32
+        },
+        {
+          "text": "Run workflow",
+          "disabled": true,
+          "type": "button",
+          "fontSize": "12px",
+          "radius": "4px",
+          "background": "rgb(121, 217, 180)",
+          "color": "rgb(16, 17, 18)",
+          "left": 1307.21875,
+          "right": 1409,
+          "height": 32
+        }
+      ],
+      "pageOverflow": false,
+      "loadedFonts": [
+        {
+          "family": "IBM Plex Sans",
+          "weight": "400"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "weight": "500"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "weight": "600"
+        },
+        {
+          "family": "IBM Plex Mono",
+          "weight": "400"
+        },
+        {
+          "family": "IBM Plex Mono",
+          "weight": "500"
+        }
+      ],
+      "title": "Orqen | Workflow builder",
+      "guestEntry": true,
+      "keyboardSkipLinkVisible": true,
+      "longTitleContained": true
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "bodyFont": "\"IBM Plex Sans\", Arial, sans-serif",
+      "bodySize": "13px",
+      "bodyLineHeight": "20px",
+      "appBackground": "rgb(16, 17, 18)",
+      "headerRows": [
+        {
+          "left": 0,
+          "right": 1009,
+          "height": 36,
+          "background": "rgb(16, 17, 18)"
+        },
+        {
+          "left": 0,
+          "right": 1009,
+          "height": 40,
+          "background": "rgb(24, 25, 27)"
+        }
+      ],
+      "headerHeight": 76,
+      "workflowTitleSize": "14px",
+      "buttons": [
+        {
+          "text": "Export",
+          "disabled": true,
+          "type": "button",
+          "fontSize": "12px",
+          "radius": "4px",
+          "background": "rgb(18, 19, 20)",
+          "color": "rgb(232, 233, 235)",
+          "left": 820.859375,
+          "right": 883.21875,
+          "height": 32
+        },
+        {
+          "text": "Run workflow",
+          "disabled": true,
+          "type": "button",
+          "fontSize": "12px",
+          "radius": "4px",
+          "background": "rgb(121, 217, 180)",
+          "color": "rgb(16, 17, 18)",
+          "left": 891.21875,
+          "right": 993,
+          "height": 32
+        }
+      ],
+      "pageOverflow": false,
+      "loadedFonts": [
+        {
+          "family": "IBM Plex Sans",
+          "weight": "400"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "weight": "500"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "weight": "600"
+        },
+        {
+          "family": "IBM Plex Mono",
+          "weight": "400"
+        },
+        {
+          "family": "IBM Plex Mono",
+          "weight": "500"
+        }
+      ],
+      "title": "Orqen | Workflow builder",
+      "guestEntry": true,
+      "keyboardSkipLinkVisible": true,
+      "longTitleContained": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bodyFont": "\"IBM Plex Sans\", Arial, sans-serif",
+      "bodySize": "13px",
+      "bodyLineHeight": "20px",
+      "appBackground": "rgb(16, 17, 18)",
+      "headerRows": [
+        {
+          "left": 0,
+          "right": 375,
+          "height": 36,
+          "background": "rgb(16, 17, 18)"
+        },
+        {
+          "left": 0,
+          "right": 375,
+          "height": 89,
+          "background": "rgb(24, 25, 27)"
+        }
+      ],
+      "headerHeight": 125,
+      "workflowTitleSize": "14px",
+      "buttons": [
+        {
+          "text": "Export",
+          "disabled": true,
+          "type": "button",
+          "fontSize": "12px",
+          "radius": "4px",
+          "background": "rgb(18, 19, 20)",
+          "color": "rgb(232, 233, 235)",
+          "left": 186.859375,
+          "right": 249.21875,
+          "height": 32
+        },
+        {
+          "text": "Run workflow",
+          "disabled": true,
+          "type": "button",
+          "fontSize": "12px",
+          "radius": "4px",
+          "background": "rgb(121, 217, 180)",
+          "color": "rgb(16, 17, 18)",
+          "left": 257.21875,
+          "right": 359,
+          "height": 32
+        }
+      ],
+      "pageOverflow": false,
+      "loadedFonts": [
+        {
+          "family": "IBM Plex Sans",
+          "weight": "400"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "weight": "500"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "weight": "600"
+        },
+        {
+          "family": "IBM Plex Mono",
+          "weight": "400"
+        },
+        {
+          "family": "IBM Plex Mono",
+          "weight": "500"
+        }
+      ],
+      "title": "Orqen | Workflow builder",
+      "guestEntry": true,
+      "keyboardSkipLinkVisible": true,
+      "longTitleContained": true
+    }
+  ],
+  "network": [
+    "http://127.0.0.1:3100/",
+    "http://127.0.0.1:3100/_next/static/chunks/3-eonh7d-4uue.css",
+    "http://127.0.0.1:3100/_next/static/chunks/3jd1o_a03numn.js",
+    "http://127.0.0.1:3100/_next/static/chunks/1lv9i5b7i7avm.js",
+    "http://127.0.0.1:3100/_next/static/chunks/26oz-s79bqj9g.js",
+    "http://127.0.0.1:3100/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+    "http://127.0.0.1:3100/_next/static/chunks/1l5sbek5w-2kb.js",
+    "http://127.0.0.1:3100/_next/static/media/ibm-plex-sans-latin-400-normal.1xf5nwxyfigak.woff2",
+    "http://127.0.0.1:3100/_next/static/media/ibm-plex-sans-latin-600-normal.2ovda_azncp9b.woff2",
+    "http://127.0.0.1:3100/_next/static/media/ibm-plex-sans-latin-500-normal.2i4a1iuj6lbvw.woff2",
+    "http://127.0.0.1:3100/favicon.ico",
+    "http://127.0.0.1:3100/_next/static/media/ibm-plex-mono-latin-400-normal.214ia-gzzus7d.woff2",
+    "http://127.0.0.1:3100/_next/static/media/ibm-plex-mono-latin-500-normal.16gqt2n49kbz0.woff2"
+  ]
+}

@@ -1,3 +1,5 @@
+import { WorkspaceHeader } from "./workspace-header";
+
 type EditorWelcomeProps = {
   projectName: string;
 };
@@ -5,10 +7,9 @@ type EditorWelcomeProps = {
 export function EditorWelcome({ projectName }: EditorWelcomeProps) {
   return (
     <div className="app-shell">
-      <header className="app-header">
-        <span className="wordmark">{projectName}<span aria-hidden="true">.</span></span>
-        <span className="phase-label">01 / Frontend foundation</span>
-      </header>
+      <WorkspaceHeader projectName={projectName} status={<span>Sample · not saved</span>}>
+        <span>Workflow preview</span>
+      </WorkspaceHeader>
       <main id="main-content" className="welcome">
         <p className="eyebrow">Your APIs. One connected flow.</p>
         <h1>Make the connections.<br /><span>Understand every step.</span></h1>

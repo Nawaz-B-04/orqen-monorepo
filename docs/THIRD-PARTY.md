@@ -1,0 +1,34 @@
+# Adopted UI source
+
+## shadcn/ui Button
+
+Source reviewed for the Tailwind header migration:
+- Registry: https://ui.shadcn.com/r/styles/new-york-v4/button.json
+- Registry SHA-256: 4b8d7d848742727973c1b088af8d15f0b628272a1316f2d2fa344e73ddff9e9c
+- License: https://github.com/shadcn-ui/ui/blob/main/LICENSE.md
+- License SHA-256: 1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f
+- Local adaptation: apps/web/components/ui/button.tsx, reviewed in the 2026-12-22 migration.
+
+Retained the native button branch, CVA typed variants, class composition and data-slot pattern. Adapted classes and defaults to Orqen's primary/secondary API, 32px controls, 12px labels and approved focus/disabled behavior. Unused variants, sizes, asChild/Slot and their Radix dependency are not included. This is an owned adaptation of the reviewed source, not a full shadcn starter or automatic synchronization. Future complex primitives need their own source/dependency review. Runtime package licenses remain in their installed distributions/lockfile; this notice covers the adopted component source.
+
+### MIT License
+
+Copyright (c) 2023 shadcn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

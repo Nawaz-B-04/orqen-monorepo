@@ -24,7 +24,13 @@ Current approved reference: design/references/precision-workspace/r3/REVIEW.md s
 
 ## Design-system implementation
 
-No canonical token file or component system has been adopted. After approval, map semantic tokens and component standards into our own frontend architecture. Generated Stitch code is reference material, not an architecture authority.
+Styling implementation: Tailwind 4.3.5 with @tailwindcss/turbopack 4.3.5, shared semantic tokens and selective shadcn source reuse. The header/Button migration is implemented; the unused CSS Modules are removed. app/globals.css maps tokens through @theme inline (for example bg-panel, text-label and text-workflow); styles/tokens.css and design/tokens.json remain the value contract. Source scanning stays inside apps/web. No new visual theme or blanket component installation is included.
+
+The approved first header slice maps r3 into design/tokens.json and apps/web/styles/tokens.css. Keep these values synchronized; CSS is the runtime mapping, JSON the portable contract. IBM Plex Sans 5.3.1 (400/500/600) and Mono 5.3.2 (400/500) are locally bundled through Fontsource using Latin normal assets. No token generator or new styling framework is introduced. Additional scripts, light mode and unshown execution-state colors remain unselected. Generated Stitch code remains reference material, not an architecture authority.
+
+Current component contract: Button accepts native button props plus CVA-derived primary/secondary variants; default type is button, height 32px, control radius 4px and font 12px/500. Primary uses mint with dark text; secondary uses input surface, subtle border and primary text. Disabled buttons are visibly dimmed and use native disabled semantics; enabled controls expose a mint focus outline. It adapts the reviewed native shadcn Button branch; provenance/license and omitted unused features are in docs/THIRD-PARTY.md. lib/utils.ts uses clsx/tailwind-merge with explicit custom text/spacing/radius names. WorkspaceHeader owns 36px navigation/40px toolbar rows, the approved symbol/wordmark and title/status slots, styled with Tailwind. Compact rows may wrap; no mobile graph interaction is implied. These components contain no workflow requests or persistence.
+
+The owner explicitly deferred Playwright setup for this slice on 2026-12-21. Initial and migrated installed-Chrome evidence is under r3/verification/header-slice-2026-12-21 and r3/verification/tailwind-header-2026-12-22. These are actual partial-app captures, not approved baselines or proof of full-editor conformance. The starter body remains provisional and owner title/status practice is pending.
 
 ## Agent handoff
 

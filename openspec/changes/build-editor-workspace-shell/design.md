@@ -1,7 +1,7 @@
 # Design
 
 ## Context
-See proposal.md for motivation and specs/editor-workspace/spec.md for observable behavior. Current code is a strict-TypeScript Next.js app with plain CSS and a single server-rendered welcome component. No graph/state/query library, self-hosted font package, icon library or Playwright is installed. The foundation change is complete but unarchived; do not archive it or reconcile unrelated specs as a side effect of this work.
+See proposal.md for motivation and specs/editor-workspace/spec.md for observable behavior. The foundation is a strict-TypeScript Next.js app. The uncommitted header slice now uses local IBM Plex assets, semantic tokens, Tailwind utilities and an adapted native shadcn Button above the existing server-rendered welcome body. The header/Button CSS Modules were removed after migration checks. Graph/state/query libraries, icons and Playwright are not installed. Owner title practice is the next checkpoint, not Grid or graph work. The foundation change is complete but unarchived; do not archive it or reconcile unrelated specs as a side effect of this work.
 
 The owner approved r3 as the design reference and self-reported comfort with React props and state. Use that starting point; do not repeat an introductory props/state lesson or infer broader mastery. Every coding slice has a learning checkpoint.
 
@@ -21,10 +21,15 @@ The owner approved r3 as the design reference and self-reported comfort with Rea
 
 ## Decisions
 
-### 1. Semantic CSS tokens and local font assets
-Map the approved roles into apps/web/styles/tokens.css, with fonts imported through the root layout. Use plain CSS/CSS Modules for feature layout, retaining the existing toolchain. Proposed runtime assets: @fontsource/ibm-plex-sans (400/500/600) and @fontsource/ibm-plex-mono (400/500). They self-host assets and avoid build/runtime calls to Google Fonts. Verify licenses, current versions and exact imports before installation; record pinned versions in the lockfile.
+### Current slice authorization and verification exception (2026-12-21)
+The owner approved starting the tokens/fonts/header slice, including IBM Plex font packages. Runtime assets are pinned to Sans 5.3.1 and Mono 5.3.2 (both OFL-1.1); use Latin normal weights 400/500/600 and 400/500 respectively for the current English specimen. Other scripts/italics need deliberate asset selection when introduced. Phosphor installation remains deferred. When asked specifically about moving Playwright 1.66.1 and its matching Chromium setup forward, the owner replied “no need for playwright right now”. This explicitly defers the repository's normal Playwright requirement for this slice; do not install it, claim those checks passed or adopt screenshot baselines. Run lint, types and production build; any available-browser inspection is supplementary and must be labeled accurately. Later Playwright tasks stay pending. The partial header uses temporary title/status slot content, disabled Export/Run and no undo/redo/notification icons yet; the starter body remains until the layout slice, as the migration plan requires. Full-reference conformance is not claimed at this stage.
 
-Alternatives: repeating colors throughout components is initially simple but creates drift; a large theme/token generator is unnecessary for one app/theme. Tailwind adds a toolchain the owner has not chosen. Google-hosted build fonts add network dependence. Token names express purpose, not future theme architecture. Record the adopted contract in design/tokens.json plus DESIGN.md when implementing; document CSS as the runtime mapping and check matching values without introducing a speculative generator.
+### 1. Semantic CSS tokens and local font assets
+Keep the approved roles in apps/web/styles/tokens.css and local font imports in the root layout. Map those CSS variables into Tailwind's theme utilities; retain the portable design/tokens.json values and check that the mapping agrees. Define deliberate 13px UI, 12px supporting text, 14px title, 32px controls and approved radii rather than accepting library/default-scale substitutions. Fontsource Sans 5.3.1 and Mono 5.3.2 are already installed; preserve their selected assets and OFL-1.1 licenses. No Google Fonts request is needed.
+
+The owner selected Tailwind and selective shadcn reuse after comparing their other project's styling with the initial CSS Module approach. This supersedes the CSS Modules choice for future feature styling. Utility classes shorten common layout/state declarations but require CSS knowledge and can become verbose; reusable components and semantic utilities keep the contract readable. CSS Modules remain a valid alternative for isolated specialized CSS if justified, not a parallel default styling system. Repeated raw colors risk drift and a token generator is unnecessary. Small globals cover fonts/reset/theme and the provisional starter until its later replacement.
+
+The owner authorized the migration after reviewing this plan. Resolved and installed Tailwind 4.3.5 plus @tailwindcss/turbopack 4.3.5 as dev dependencies, following the installed Next.js 16.5.3 Turbopack guide; do not configure a second PostCSS path. Runtime helpers are clsx 2.1.1, tailwind-merge 3.7.3 (declares Tailwind 4.0–4.3 support) and class-variance-authority 0.7.1. Source/license hashes and the native-only shadcn Button adaptation are recorded in docs/THIRD-PARTY.md. Check preflight, CSS order and actual build evidence before claiming migration success. No CLI/init command or whole shadcn theme is required for this reviewed single-component adaptation.
 
 ### 2. Grid for workspace regions; Flexbox for local rows
 Use CSS Grid for the main canvas/dock/side-panel composition and Flexbox for toolbars/fields. minmax(0,1fr), min-width:0 and min-height:0 prevent content's intrinsic size from forcing a panel/page wider or taller. Put scrolling on the specific library/inspector/output region. Use native inputs with correct readonly/disabled semantics and labels.
@@ -54,7 +59,7 @@ apps/web/
     components/workspace-header.tsx, node-library.tsx
     components/canvas-preview.tsx, node-inspector-preview.tsx
     components/execution-panel-preview.tsx, workspace-status-bar.tsx
-    components/editor-workspace.module.css
+    # Feature layout uses Tailwind utilities; add specialized CSS only when justified.
     fixtures/workspace-preview.ts
     interfaces/workspace.ts
   e2e/workspace-shell.spec.ts
@@ -63,10 +68,14 @@ apps/web/
 
 Use named exports except route conventions, typed native props for basic controls, accessible names for icon-only buttons and visible keyboard focus. Shared UI has no feature or HTTP imports. Prefer composition over a large all-purpose Panel component. The owner can split a file further when there is a genuine second responsibility, not to satisfy a folder template.
 
+Migrate the initial workspace-header.module.css and button.module.css into semantic Tailwind classes, removing each module only after its consumers migrate. Add lib/utils.ts for cn using clsx/tailwind-merge when used, and CVA for the reviewed Button's variants. Review/pin utility versions compatible with the chosen Tailwind major. Preserve the existing Button props/defaults and primary/secondary variant behavior. The current token/font/brand files remain useful. Runtime adapter configuration and components.json are added only as required by the actual integration, not copied wholesale from FMA.
+
+Adopt shadcn source selectively into components/ui, starting with Button during this migration; understand and own the resulting code. Review any registry/CLI changes and dependencies before applying them, preserving our tokens, native/ARIA props, disabled/focus behavior and explicit client boundaries. Do not import a whole starter/theme, switch fonts/icons or accept larger controls/default styling. Complex Dialog/Select/Tooltip/Tabs primitives are candidates when required; component adoption still needs keyboard, labeling and focus verification. No general application authentication/engine replacement is implied by UI reuse.
+
 ### 5. Icons, verification tooling and installation scope
 Propose @phosphor-icons/react for consistent outline icons rather than copying Stitch's generated SVG set. Use a small explicit set, correct server/client entry points and consistent size/weight. Recreate the small approved brand mark as an isolated component; no new brand exploration.
 
-Propose @playwright/test as a web development dependency with a pinned Chromium runtime for deterministic functional/visual checks. Browser installation is separate from package installation. Resolve supported versions and review the exact install command before applying the approved task; no installs during planning. No Vitest/Jest, component framework, state/graph libraries or formatters are included in this change.
+Propose @playwright/test as a web development dependency with a pinned Chromium runtime for deterministic functional/visual checks. Browser installation is separate from package installation. Resolve supported versions and review the exact install command before applying the approved task; no installs during planning. The owner's Playwright deferral remains in force for the current header work. Tailwind integration, class utilities and selective shadcn source/dependencies are now in migration scope; no Vitest/Jest, state/graph libraries or formatter installation is included.
 
 Sources checked while planning: [Fontsource IBM Plex Sans](https://github.com/fontsource/font-files/blob/main/fonts/google/ibm-plex-sans/README.md), [Phosphor React](https://github.com/phosphor-icons/react), [Playwright setup](https://playwright.dev/docs/intro), [browser setup](https://playwright.dev/docs/browsers). These establish capabilities; package/version compatibility still needs resolution at the implementation step.
 
@@ -76,7 +85,7 @@ At 1200px and above, show the desktop side panels by default. Below 1200px, star
 ## Learning path and gated increments
 Starting point: owner reports comfort with props/state. New focus: design-token semantics, CSS sizing/overflow, server/client boundaries, focus restoration, fixtures versus domain state, and meaningful visual verification.
 
-1. Tokens/fonts and header. Explain why semantic tokens differ from repeating hex values and why fonts affect screenshot measurements. Agent demonstrates the small brand/header composition and a typed control; owner builds the adjacent workflow-title/status region from those patterns. Stop to review their code before dependent layout work.
+1. Styling migration before owner practice. Retain the completed initial example as historical evidence, then demonstrate how a CSS declaration maps to a Tailwind utility and how our token becomes a semantic utility. Explain cn conflict resolution, typed variants, preflight and ownership of shadcn source. Migrate only the header/Button, verify the existing dimensions and update the exercise instructions. Then let the owner build the adjacent title/status components using the chosen styling conventions; do not write the exercise for them. Stop for review before dependent layout work.
 2. Grid shell and scrolling. Explain track sizing and minmax(0,1fr) with a small overflow example. Owner places the status region in the Grid and diagnoses why a long input can widen a column. Agent reviews and helps fix it. Stop at the explanation/check.
 3. Panel visibility. Explain state ownership beyond the owner's existing props/state knowledge and the server/client boundary. Agent demonstrates one toggle; owner adds the execution collapse/reopen callback with focus behavior. Review and test before continuing.
 4. Specimen regions and verification. Complete the agreed preview composition, then have the owner trace a toggle from button to state to changed layout. Demonstrate a failing bounds/screenshot check and how to determine whether the failure is code, fixture, font or environment.
@@ -88,6 +97,7 @@ Each slice stops at its meaningful checkpoint; do not batch through the entire c
 - [Approved screenshot differs from accessible disabled/compact states] → Record the planned differences above, capture actual results and review material discrepancies.
 - [Long mono values overflow] → min-width:0, constrained input grids, scoped scrolling; test inspector/page bounds.
 - [Font or icon assets fail/change layout] → Self-host selected weights, pin dependencies and verify loaded fonts before capture; do not use CDN scripts from exports.
+- [Tailwind reset or shadcn defaults alter r3] → Check CSS order/preflight, semantic token mapping, inherited typography, 32px controls, native props and compact containment. Compare actual captures with the prior header evidence and approved r3; defaults do not approve visual deviations.
 - [Panel focus becomes hidden] → Keep stable toolbar toggles and return focus from internal close controls; test keyboard activation.
 - [Owner exercise gets completed by the agent] → Explicit task ownership and stop checkpoints; never mark understanding from an agent-written implementation.
 - [Snapshot baseline hides implementation errors] → First compare the app to approved r3 and expected scope differences; owner reviews the rendered result before a browser baseline is promoted.

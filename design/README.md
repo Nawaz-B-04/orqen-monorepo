@@ -1,6 +1,6 @@
 # Design reference records
 
-This directory contains process documentation and draft design references. No rendered design has been approved for implementation. See ../DESIGN.md for current status and ../docs/DESIGN-WORKFLOW.md for integration research and policy.
+This directory contains process documentation, historical drafts and the approved Precision Workspace r3 desktop reference. See ../DESIGN.md and references/precision-workspace/r3/approval.md for current authority. tokens.json records the initial r3 runtime mapping. Actual application captures under verification are separate review evidence; no rendered regression baseline has been approved. See ../docs/DESIGN-WORKFLOW.md for integration research and policy.
 
 ## Layout when references exist
 
