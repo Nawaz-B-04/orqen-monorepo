@@ -46,6 +46,11 @@
   --height-navigation: 36px;
   --height-toolbar: 40px;
   --height-control: 32px;
+  --width-library: 192px;
+  --width-inspector: 320px;
+  --height-execution: 220px;
+  --height-status: 24px;
+  --canvas-grid-pitch: 24px;
   --size-brand-mark: 18px;
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;

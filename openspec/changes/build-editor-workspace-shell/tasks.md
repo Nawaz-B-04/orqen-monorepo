@@ -16,14 +16,18 @@ The owner selected this direction after the initial CSS Module demonstration. Co
 - [x] 1.1 Agent: confirm implementation approval, r3 reference integrity and proposed font/icon/Playwright dependency scope before installation; record approved versions and commands in progress notes.
 - [x] 1.2 Agent: explain semantic tokens and font metrics, demonstrate a small typed control and header structure, then implement only the agreed token/font/header slice; verify locally loaded IBM Plex families, header sizing, lint, typecheck and production build.
 - [ ] 1.3 Owner: write the adjacent workflow title/status component using the demonstrated pattern; verify its rendered result and explain the chosen token roles, or record explicit delegation without claiming an exercise was completed.
+  Title-only substep delegated to the agent on 2026-12-22 (“now do the task”); implemented as a worked example. This combined task remains pending for status and learning review. No owner practice/understanding is claimed.
 - [ ] 1.4 Together: review changed files, actual verification and one failure case; update progress/learning records and wait for the owner's checkpoint response before the next slice.
 
 ## 2. Workspace layout and specimen regions
 
-- [ ] 2.1 Agent: explain Grid versus Flexbox and minmax(0, 1fr), demonstrate the central layout, and add clearly labeled synthetic canvas/library/inspector/execution specimens; verify approved proportions and bounded controls at 1440 x 900.
+- [x] 2.1 Agent: explain Grid versus Flexbox and minmax(0, 1fr), replace the starter with clearly labeled layout-only regions including status, and verify r3 desktop proportions plus owner-approved stacked compact containment; record actual lint/type/build/browser evidence with no new dependencies.
 - [ ] 2.2 Owner: place the status region and investigate a long technical value widening a column; verify the corrected region scrolls internally and record the attempted exercise or explicit delegation.
+  Status placement is included in the owner-approved agent-built layout; owner diagnosis/practice remains pending, not automatically completed.
 - [ ] 2.3 Agent: add meaningful Playwright checks and captures for guest entry, disabled future actions, local fonts and region containment using approved tooling; verify no workflow execution, export, storage or authentication is introduced.
 - [ ] 2.4 Together: compare actual app capture against r3, explain material differences, update documentation and stop for review before interactive panel work. Do not promote screenshots to baselines.
+  Agent capture/comparison for the layout-only step is recorded under r3/verification/layout-preview-2026-12-22; owner rendered review remains pending.
+- [ ] 2.5 Agent, after the layout checkpoint: add the separately reviewed synthetic node/configuration/output specimens; verify preview labeling, disabled future interactions, approved component appearance and containment without claiming actual execution.
 
 ## 3. Local panel state and compact windows
 

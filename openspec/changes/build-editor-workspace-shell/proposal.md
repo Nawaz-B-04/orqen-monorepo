@@ -11,6 +11,7 @@ The owner has approved Precision Workspace r3, but the application still renders
 - Owner-selected styling revision: migrate the initial CSS Module header/Button to Tailwind with the existing semantic tokens. Adopt shadcn components selectively, beginning with a reviewed Button implementation fitted to Orqen; add complex controls only when needed. Preserve approved typography, dimensions, semantics and local font assets. Resolve compatible tooling/dependency versions before installation; this planning revision installs nothing.
 - Teach in gated slices. The first CSS Module example is historical evidence, not the future styling direction. Migrate styling before resuming owner title/status practice; explain utilities as ordinary CSS and review the source of adopted controls. Owner practice remains pending and must not be silently completed.
 - Non-goals: adding/moving/connecting/deleting nodes, drag behavior, editable workflow configuration, HTTP calls, persistence, authentication, email, panel drag-resizing, light theme and production deployment. Disabled future actions must not imply working functionality.
+- Current reviewed increment: the owner approved the layout-only shell with labeled placeholder regions, then explicitly approved stacking all regions below 1200px until panel toggles are implemented. Replace the starter now; sample nodes/configuration/output remain a later substep. No new dependencies or functionality are included.
 
 ## Capabilities
 

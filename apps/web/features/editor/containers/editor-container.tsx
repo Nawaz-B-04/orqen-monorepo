@@ -1,5 +1,5 @@
-import { EditorWelcome } from "@/features/editor/components/editor-welcome";
+import { EditorWorkspace } from "@/features/editor/components/editor-workspace";
 
 export function EditorContainer() {
-  return <EditorWelcome projectName="Orqen" />;
+  return <EditorWorkspace projectName="Orqen" />;
 }

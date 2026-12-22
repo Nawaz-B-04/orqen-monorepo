@@ -26,6 +26,12 @@ The workspace SHALL follow the owner-approved Precision Workspace r3 reference f
 ### Requirement: Honest sample content
 The shell SHALL distinguish specimen workflow, configuration and output from real persisted workflows or execution. Unsupported actions SHALL be disabled with understandable explanations.
 
+#### Scenario: Layout-only preview before specimen content
+- **GIVEN** the current increment contains only workspace layout placeholders
+- **WHEN** the guest opens the root route
+- **THEN** the library, canvas, inspector, output and status regions are labeled as preview content
+- **AND** no node count, saved-state claim or actual execution result is implied
+
 #### Scenario: Inspect specimen content
 - **WHEN** the guest views the sample graph and execution output
 - **THEN** visible text identifies them as sample content that has not been executed
@@ -65,6 +71,12 @@ Active panel controls SHALL expose accessible names, visible focus and accurate 
 
 ### Requirement: Narrow-window containment
 The workspace SHALL adapt to narrower viewports without horizontal page overflow. Hidden panels SHALL remain reachable through visible toggles; no separate mobile graph-editing experience is required.
+
+#### Scenario: Stacked layout-only placeholders
+- **GIVEN** the layout-only preview has not introduced panel-switching controls
+- **WHEN** the viewport is narrower than 1200px
+- **THEN** all placeholder regions appear in one column and remain reachable by vertical scrolling
+- **AND** technical content scrolls within its region without widening the page
 
 #### Scenario: Compact window
 - **GIVEN** a 1024×768 viewport

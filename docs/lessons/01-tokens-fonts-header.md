@@ -15,8 +15,8 @@ Fonts change glyph widths, wrapping and perceived weight. The root layout import
 ## Trace the code
 
 1. app/layout.tsx loads the five font stylesheets, tokens and global body defaults.
-2. app/page.tsx renders EditorContainer, which passes projectName to EditorWelcome.
-3. EditorWelcome composes WorkspaceHeader, passing temporary title content as children and temporary status content through status. Both accept ReactNode: text, an element or a composed component can fill a slot.
+2. app/page.tsx renders EditorContainer, which now passes projectName to EditorWorkspace (the later layout increment replaced EditorWelcome).
+3. EditorWorkspace composes WorkspaceHeader, passing WorkflowTitle as children and preview status content through status. Both accept ReactNode: text, an element or a composed component can fill a slot.
 4. WorkspaceHeader arranges the same regions with Tailwind classes. Shared class groups describe the two rows and secondary text; cn combines those groups with region-specific classes.
 5. lib/utils.ts uses clsx for conditional class inputs and tailwind-merge for supported utility conflicts. It registers custom typography/spacing/radius names: text-label must remain a font-size class alongside text-foreground, a color class. These helpers do not enforce every CSS or accessibility rule.
 6. Button adapts the native branch of the reviewed shadcn source. CVA maps primary/secondary variants to class groups and VariantProps derives their allowed TypeScript values. ComponentPropsWithoutRef<"button"> retains native props; defaults remain type="button" and variant="secondary". Rest/spread forwards children, disabled and ARIA props to the real button. No unused Slot/Radix dependency, size collection or default visual theme was added.
@@ -28,15 +28,15 @@ Run/Export are disabled native buttons with a visible explanation and aria-descr
 
 If the header looks wider or wraps unexpectedly, inspect computed font-family and document.fonts first. A missing import can silently fall back to Arial while TypeScript still passes. Then inspect the loaded network font assets and their HTTP status before changing padding to compensate. If a token typo is present, inspect computed styles and the CSS variable definition; changing a repeated local hex value can hide the real problem. Browser checks must distinguish an actual app screenshot from a design reference.
 
-Tailwind preflight resets browser defaults, including heading weights and paragraph margins. We explicitly preserve those for the temporary starter body. If a class is present in JSX but styling is absent, check its generated CSS, static source detection and theme mapping before adding inline overrides. Avoid constructing partial utility names from props; use complete literal class choices as CVA does. If custom text sizing disappears after cn, inspect merge configuration rather than changing the approved font size.
+Tailwind preflight resets browser defaults, including heading weights and paragraph margins. The initial migration explicitly preserved the starter's defaults; the later layout step removed that starter and its unused styles. Current region headings specify their own typography. If a class is present in JSX but styling is absent, check its generated CSS, static source detection and theme mapping before adding inline overrides. Avoid constructing partial utility names from props; use complete literal class choices as CVA does. If custom text sizing disappears after cn, inspect merge configuration rather than changing the approved font size.
 
-## Your practice
+## Delegated title worked example
 
-Start with only the simplified title exercise: create features/editor/components/workflow-title.tsx and export WorkflowTitle with a title: string prop. Render that value inside a span. No CSS file or extra utility classes are needed for this first step: the header's text-workflow/font-medium slot supplies typography. Keep it presentational; no state or use client is needed. The agent has not created this file for you.
+After asking for clearer product context, the owner requested “now do the task”. The agent implemented the title-only step as a worked example, not owner practice. We are building the editor header: the visible workflow name is one part of it, before the canvas/panel layout is introduced.
 
-In EditorWelcome, import your component and replace the Workflow preview span with WorkflowTitle using title="Customer profile check". This fills the header's children slot. Leave the temporary status span alone until we review this first step. The solution is intentionally not written here; we will offer the adjacent status exercise afterward using the selected Tailwind/token conventions. No saving exists, so do not add a saved-success indicator.
+features/editor/components/workflow-title.tsx defines a title: string prop and renders it inside a span. Its original caller was EditorWelcome; EditorWorkspace now reuses it with title="Customer profile check" through WorkspaceHeader's children slot. The surrounding header div supplies text-workflow/font-medium, so no new CSS, extra classes, state or client boundary are needed. The value is a static specimen; workflow naming/editing/saving is not implemented. Status still uses a preview span.
 
-Verify the page renders your supplied title, the desktop title remains 14px and long text can wrap without widening the page. Run web lint and typecheck after your edits. We will review your code together before the status/Grid slices. The supporting-text token question belongs to that later status step; no exercise or answer is marked complete here.
+Read the two files together: the caller supplies the text, the small component renders it, and the header owns its placement/typography. Changing the title prop changes the displayed name without changing the component. The title step passed lint/typecheck; no fresh screenshot or browser check was run for this small approved-text substitution. Earlier header dimensions/containment checks remain historical evidence. Owner understanding, the adjacent status step and Grid work are still pending.
 
 ## Verification scope
 

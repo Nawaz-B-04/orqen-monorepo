@@ -1,7 +1,7 @@
 # Architecture — proposed target, not current implementation
 
 ## Current frontend foundation
-The initialized workspace contains apps/web using Next.js App Router, React and strict TypeScript, with no src directory. app/page.tsx renders features/editor/containers/editor-container.tsx, which composes the prop-driven editor-welcome component. This increment is a static guest entry; editing, persistence and execution are not implemented.
+The workspace contains apps/web using Next.js App Router, React and strict TypeScript, with no src directory. app/page.tsx renders EditorContainer, which composes EditorWorkspace and its header/title, labeled placeholder regions and status bar. The former EditorWelcome starter is removed. Tailwind Grid handles desktop placement and the owner-approved intermediate stacked compact view. Content flows as static props; no client state, editing, persistence, execution or panel switching is implemented.
 
 Feature-local endpoints, interfaces, schemas, services, queries, hooks, containers and components are introduced when needed. Generic primitives belong in components/ui; genuinely shared composites in components/common. Do not create unused directories or pass-through layers. Shared UI must not import feature APIs. Future cross-feature dependencies go through explicit public contracts without cycles. The workflow engine belongs in packages/workflow-engine, independent of React. Our backend HTTP client and external workflow request adapters have separate credential boundaries.
 

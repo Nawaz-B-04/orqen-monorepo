@@ -1,0 +1,407 @@
+{
+  "tool": "Installed Chrome via temporary Node/CDP helper, not Playwright",
+  "browser": "Chrome/159.0.8154.58",
+  "node": "v24.16.0",
+  "route": "http://127.0.0.1:3100/",
+  "state": "Owner-approved layout-only preview with stacked compact regions",
+  "baseCommit": "6888b67",
+  "worktree": "Uncommitted feature increment",
+  "evidence": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "documentHeight": 900,
+      "pageOverflow": false,
+      "header": {
+        "left": 0,
+        "top": 0,
+        "right": 1440,
+        "bottom": 76,
+        "width": 1440,
+        "height": 76
+      },
+      "main": {
+        "left": 0,
+        "top": 76,
+        "right": 1440,
+        "bottom": 876,
+        "width": 1440,
+        "height": 800
+      },
+      "status": {
+        "left": 0,
+        "top": 876,
+        "right": 1440,
+        "bottom": 900,
+        "width": 1440,
+        "height": 24
+      },
+      "regions": {
+        "node-library": {
+          "left": 0,
+          "top": 76,
+          "right": 192,
+          "bottom": 876,
+          "width": 192,
+          "height": 800,
+          "title": "Node library",
+          "overflowX": "auto",
+          "background": "rgb(24, 25, 27)"
+        },
+        "workflow-canvas": {
+          "left": 192,
+          "top": 76,
+          "right": 1120,
+          "bottom": 656,
+          "width": 928,
+          "height": 580,
+          "title": "Workflow canvas",
+          "overflowX": "auto",
+          "background": "rgb(19, 20, 21)"
+        },
+        "execution-output": {
+          "left": 192,
+          "top": 656,
+          "right": 1120,
+          "bottom": 876,
+          "width": 928,
+          "height": 220,
+          "title": "Execution output",
+          "overflowX": "auto",
+          "background": "rgb(24, 25, 27)"
+        },
+        "node-inspector": {
+          "left": 1120,
+          "top": 76,
+          "right": 1440,
+          "bottom": 876,
+          "width": 320,
+          "height": 800,
+          "title": "Node inspector",
+          "overflowX": "auto",
+          "background": "rgb(24, 25, 27)"
+        }
+      },
+      "gridColumns": "192px 928px 320px",
+      "gridRows": "580px 220px",
+      "canvasGrid": {
+        "image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='.7' fill='%2335383B' fill-opacity='.65'/%3E%3C/svg%3E\")",
+        "pitch": "24px 24px"
+      },
+      "disabledActions": true,
+      "previewLabeled": true,
+      "starterRemoved": true,
+      "bodySize": "13px",
+      "loadedFonts": [
+        {
+          "family": "IBM Plex Sans",
+          "weight": "400"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "weight": "500"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "weight": "600"
+        },
+        {
+          "family": "IBM Plex Mono",
+          "weight": "400"
+        },
+        {
+          "family": "IBM Plex Mono",
+          "weight": "500"
+        }
+      ],
+      "scrolling": {
+        "localOverflow": true,
+        "localScrollWorks": true,
+        "pageStillFits": true,
+        "failureReproduced": true,
+        "recoveredInspector": true
+      },
+      "keyboard": {
+        "skipLinkVisible": true,
+        "scrollRegionVisibleFocus": true
+      },
+      "allRegionsReachable": true,
+      "capture": {
+        "width": 1440,
+        "height": 900,
+        "fullPage": false
+      }
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "documentHeight": 1024,
+      "pageOverflow": false,
+      "header": {
+        "left": 0,
+        "top": 0,
+        "right": 1009,
+        "bottom": 76,
+        "width": 1009,
+        "height": 76
+      },
+      "main": {
+        "left": 0,
+        "top": 76,
+        "right": 1009,
+        "bottom": 1000,
+        "width": 1009,
+        "height": 924
+      },
+      "status": {
+        "left": 0,
+        "top": 1000,
+        "right": 1009,
+        "bottom": 1024,
+        "width": 1009,
+        "height": 24
+      },
+      "regions": {
+        "node-library": {
+          "left": 0,
+          "top": 76,
+          "right": 1009,
+          "bottom": 252,
+          "width": 1009,
+          "height": 176,
+          "title": "Node library",
+          "overflowX": "auto",
+          "background": "rgb(24, 25, 27)"
+        },
+        "workflow-canvas": {
+          "left": 0,
+          "top": 252,
+          "right": 1009,
+          "bottom": 572,
+          "width": 1009,
+          "height": 320,
+          "title": "Workflow canvas",
+          "overflowX": "auto",
+          "background": "rgb(19, 20, 21)"
+        },
+        "execution-output": {
+          "left": 0,
+          "top": 572,
+          "right": 1009,
+          "bottom": 792,
+          "width": 1009,
+          "height": 220,
+          "title": "Execution output",
+          "overflowX": "auto",
+          "background": "rgb(24, 25, 27)"
+        },
+        "node-inspector": {
+          "left": 0,
+          "top": 792,
+          "right": 1009,
+          "bottom": 1000,
+          "width": 1009,
+          "height": 208,
+          "title": "Node inspector",
+          "overflowX": "auto",
+          "background": "rgb(24, 25, 27)"
+        }
+      },
+      "gridColumns": "1009px",
+      "gridRows": "176px 320px 220px 208px",
+      "canvasGrid": {
+        "image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='.7' fill='%2335383B' fill-opacity='.65'/%3E%3C/svg%3E\")",
+        "pitch": "24px 24px"
+      },
+      "disabledActions": true,
+      "previewLabeled": true,
+      "starterRemoved": true,
+      "bodySize": "13px",
+      "loadedFonts": [
+        {
+          "family": "IBM Plex Sans",
+          "weight": "400"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "weight": "500"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "weight": "600"
+        },
+        {
+          "family": "IBM Plex Mono",
+          "weight": "400"
+        },
+        {
+          "family": "IBM Plex Mono",
+          "weight": "500"
+        }
+      ],
+      "scrolling": {
+        "localOverflow": true,
+        "localScrollWorks": true,
+        "pageStillFits": true,
+        "failureReproduced": null,
+        "recoveredInspector": true
+      },
+      "keyboard": {
+        "skipLinkVisible": true,
+        "scrollRegionVisibleFocus": true
+      },
+      "allRegionsReachable": true,
+      "capture": {
+        "width": 1024,
+        "height": 1024,
+        "fullPage": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "documentHeight": 1073,
+      "pageOverflow": false,
+      "header": {
+        "left": 0,
+        "top": 0,
+        "right": 375,
+        "bottom": 125,
+        "width": 375,
+        "height": 125
+      },
+      "main": {
+        "left": 0,
+        "top": 125,
+        "right": 375,
+        "bottom": 1049,
+        "width": 375,
+        "height": 924
+      },
+      "status": {
+        "left": 0,
+        "top": 1049,
+        "right": 375,
+        "bottom": 1073,
+        "width": 375,
+        "height": 24
+      },
+      "regions": {
+        "node-library": {
+          "left": 0,
+          "top": 125,
+          "right": 375,
+          "bottom": 301,
+          "width": 375,
+          "height": 176,
+          "title": "Node library",
+          "overflowX": "auto",
+          "background": "rgb(24, 25, 27)"
+        },
+        "workflow-canvas": {
+          "left": 0,
+          "top": 301,
+          "right": 375,
+          "bottom": 621,
+          "width": 375,
+          "height": 320,
+          "title": "Workflow canvas",
+          "overflowX": "auto",
+          "background": "rgb(19, 20, 21)"
+        },
+        "execution-output": {
+          "left": 0,
+          "top": 621,
+          "right": 375,
+          "bottom": 841,
+          "width": 375,
+          "height": 220,
+          "title": "Execution output",
+          "overflowX": "auto",
+          "background": "rgb(24, 25, 27)"
+        },
+        "node-inspector": {
+          "left": 0,
+          "top": 841,
+          "right": 375,
+          "bottom": 1049,
+          "width": 375,
+          "height": 208,
+          "title": "Node inspector",
+          "overflowX": "auto",
+          "background": "rgb(24, 25, 27)"
+        }
+      },
+      "gridColumns": "375px",
+      "gridRows": "176px 320px 220px 208px",
+      "canvasGrid": {
+        "image": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='.7' fill='%2335383B' fill-opacity='.65'/%3E%3C/svg%3E\")",
+        "pitch": "24px 24px"
+      },
+      "disabledActions": true,
+      "previewLabeled": true,
+      "starterRemoved": true,
+      "bodySize": "13px",
+      "loadedFonts": [
+        {
+          "family": "IBM Plex Sans",
+          "weight": "400"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "weight": "500"
+        },
+        {
+          "family": "IBM Plex Sans",
+          "weight": "600"
+        },
+        {
+          "family": "IBM Plex Mono",
+          "weight": "400"
+        },
+        {
+          "family": "IBM Plex Mono",
+          "weight": "500"
+        }
+      ],
+      "scrolling": {
+        "localOverflow": true,
+        "localScrollWorks": true,
+        "pageStillFits": true,
+        "failureReproduced": null,
+        "recoveredInspector": true
+      },
+      "keyboard": {
+        "skipLinkVisible": true,
+        "scrollRegionVisibleFocus": true
+      },
+      "allRegionsReachable": true,
+      "capture": {
+        "width": 390,
+        "height": 1073,
+        "fullPage": true
+      }
+    }
+  ],
+  "network": [
+    "http://127.0.0.1:3100/",
+    "http://127.0.0.1:3100/_next/static/chunks/355vr27oweckk.css",
+    "http://127.0.0.1:3100/_next/static/chunks/3jd1o_a03numn.js",
+    "http://127.0.0.1:3100/_next/static/chunks/1lv9i5b7i7avm.js",
+    "http://127.0.0.1:3100/_next/static/chunks/26oz-s79bqj9g.js",
+    "http://127.0.0.1:3100/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+    "http://127.0.0.1:3100/_next/static/chunks/1l5sbek5w-2kb.js",
+    "http://127.0.0.1:3100/_next/static/media/ibm-plex-sans-latin-400-normal.1xf5nwxyfigak.woff2",
+    "http://127.0.0.1:3100/_next/static/media/ibm-plex-sans-latin-600-normal.2ovda_azncp9b.woff2",
+    "http://127.0.0.1:3100/_next/static/media/ibm-plex-sans-latin-500-normal.2i4a1iuj6lbvw.woff2",
+    "http://127.0.0.1:3100/favicon.ico",
+    "http://127.0.0.1:3100/_next/static/media/ibm-plex-mono-latin-400-normal.214ia-gzzus7d.woff2",
+    "http://127.0.0.1:3100/_next/static/media/ibm-plex-mono-latin-500-normal.16gqt2n49kbz0.woff2"
+  ]
+}

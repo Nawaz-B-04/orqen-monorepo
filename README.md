@@ -3,7 +3,7 @@
 A browser-first visual API workflow builder and a learning-first full-stack engineering project. Open the editor without signing in, connect nodes, execute API chains and inspect results. Later, add accounts, cloud persistence and durable automation.
 
 ## Start here
-Read AGENTS.md, then docs/PRODUCT.md, ARCHITECTURE.md, ROADMAP.md, ENGINEERING.md, DECISIONS.md and PROGRESS.md. Target architecture is mostly proposed; apps/web currently implements a guest starter page with the first approved tokens/fonts/header demonstration. The full editor remains unimplemented.
+Read AGENTS.md, then docs/PRODUCT.md, ARCHITECTURE.md, ROADMAP.md, ENGINEERING.md, DECISIONS.md and PROGRESS.md. Target architecture is mostly proposed; apps/web currently implements a guest editor layout preview with header, library, canvas, output, inspector and status placeholders. The temporary welcome page is removed. Graph editing, configuration, execution and panel switching remain unimplemented.
 
 ## Local development
 
@@ -26,7 +26,7 @@ Use the same prefix with `pnpm lint`, `pnpm typecheck`, `pnpm build` or `pnpm sp
 ## Structure and learning
 
 - `apps/web/app`: routes, root layout and CSS; no src folder.
-- `apps/web/features/editor`: container, prop-driven starter and Tailwind-styled header; shared adapted Button in components/ui.
+- `apps/web/features/editor`: container and Tailwind-styled workspace/header/placeholder regions; shared adapted Button in components/ui.
 - `openspec/changes/initialize-frontend`: proposal, scenarios, design and verification tasks.
 - `.agents/skills`: project-local OpenSpec Codex workflows.
 - `docs`: direction, decisions and actual progress.
@@ -37,7 +37,7 @@ See apps/web/README.md for conventions. Exercise: trace page → container → c
 
 Default to guided pair programming: understand the concepts and why, work in small steps, give the owner coding practice and pause at meaningful learning checkpoints. See [the learning agreement](docs/LEARNING.md). These instructions persist in AGENTS.md and OpenSpec project guidance.
 
-For UI changes, read [DESIGN.md](DESIGN.md) and [the design workflow](docs/DESIGN-WORKFLOW.md). Significant UI needs approved local references before implementation. Stitch's Precision Workspace r3 reference is approved and preserved locally. Header tokens/fonts map that reference; the starter body is provisional. The owner explicitly deferred Playwright setup for the current header slice; it is not installed.
+For UI changes, read [DESIGN.md](DESIGN.md) and [the design workflow](docs/DESIGN-WORKFLOW.md). Significant UI needs approved local references before implementation. Stitch's Precision Workspace r3 reference is approved and preserved locally. The current layout maps its desktop regions and uses owner-approved stacked placeholders on compact windows. Playwright remains deferred/uninstalled; actual installed-Chrome evidence is preserved without claiming approved regression baselines.
 
 The frontend initialization is authorized and implemented. Read the current progress and OpenSpec change before proposing the next increment. Editing, execution, persistence and email are not implemented. OpenSpec is available through `pnpm spec -- <arguments>`; Codex can discover project-local OpenSpec skills, or you can describe a change in plain language.
 
