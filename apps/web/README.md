@@ -1,12 +1,12 @@
 # Web application
 
-The guest editor layout preview is implemented, including Tailwind, local fonts and the reviewed shadcn Button adaptation. Header, library, canvas, output, inspector and status regions are present. The temporary welcome page is removed. Node specimens, configuration, graph editing, execution and panel switching are not yet implemented. Below 1200px all placeholders stack in the owner-approved intermediate layout.
+The guest frame and preview library UI are implemented with Tailwind, local fonts and reviewed Button/Input adaptations. Search is now an owner exercise: the agent's query/binding/filter code is removed, and all five entries remain visible until the owner connects it. Catalog definitions are not graph instances. Other regions remain placeholders; compact stacking and the 448px library remain.
 
 ## File flow
 
-`app/page.tsx` → `features/editor/containers/editor-container.tsx` → `features/editor/components/editor-workspace.tsx` → header/title, WorkspacePlaceholder regions and WorkspaceStatusBar. The header uses shared Button/OrqenMark.
+`app/page.tsx` → `features/editor/containers/editor-container.tsx` → `features/editor/components/editor-workspace.tsx` → header/title, client NodeLibrary, remaining WorkspacePlaceholder regions and WorkspaceStatusBar. The header uses shared Button/OrqenMark; the library uses shared Input and typed catalog/rows.
 
-The page owns routing, the container composes the feature, and the component renders typed props. All are server components for now. Add a client boundary when browser state or event handlers require one, rather than making the root layout a client component.
+Page/container/workspace remain server components. NodeLibrary retains its client boundary for icons and the owner's upcoming local state. data/node-library.ts and interfaces/node-library.ts provide the catalog/contract; current matches is the full catalog. No request/service/query/store layer is needed. Prior completed search screenshots are historical; current filtering awaits the owner.
 
 ## Conventions
 
@@ -19,4 +19,4 @@ The page owns routing, the container composes the feature, and the component ren
 
 ## Learning exercise
 
-Follow ../../docs/lessons/02-workspace-grid.md to trace Grid sizing and local overflow. Predict what grows/shrinks when output height changes; owner practice is pending. The earlier title worked example remains in lesson 01, now composed by EditorWorkspace. Font imports are in app/layout.tsx, values in styles/tokens.css and ../../design/tokens.json (49 matching tokens), and Tailwind mappings in app/globals.css. The Turbopack adapter is in next.config.ts and cn in lib/utils.ts. Button source/license are in ../../docs/THIRD-PARTY.md. Playwright remains deferred; browser evidence is accurately labeled installed-Chrome checks.
+Follow ../../docs/lessons/03-node-library-search.md to trace Input -> setQuery -> filter -> rows and predict the whitespace-only result. Owner practice is pending. Prior lessons cover the header/Grid. Font imports are in app/layout.tsx, 49 values in styles/tokens.css/design/tokens.json, and aliases in app/globals.css. Input/Button source/license are in ../../docs/THIRD-PARTY.md. Phosphor 2.1.10 is the only added library package. Playwright remains deferred; installed-Chrome checks are labeled accurately.

@@ -3,7 +3,7 @@
 A browser-first visual API workflow builder and a learning-first full-stack engineering project. Open the editor without signing in, connect nodes, execute API chains and inspect results. Later, add accounts, cloud persistence and durable automation.
 
 ## Start here
-Read AGENTS.md, then docs/PRODUCT.md, ARCHITECTURE.md, ROADMAP.md, ENGINEERING.md, DECISIONS.md and PROGRESS.md. Target architecture is mostly proposed; apps/web currently implements a guest editor layout preview with header, library, canvas, output, inspector and status placeholders. The temporary welcome page is removed. Graph editing, configuration, execution and panel switching remain unimplemented.
+Read AGENTS.md, then docs/PRODUCT.md, ARCHITECTURE.md, ROADMAP.md, ENGINEERING.md, DECISIONS.md and PROGRESS.md. Target architecture is mostly proposed; apps/web implements the guest frame and preview library UI. Search wiring is currently removed for the owner's independent exercise; typing does not filter yet. Canvas/output/inspector remain placeholders. Graph creation/editing, configuration, execution and panel switching remain unimplemented.
 
 ## Local development
 

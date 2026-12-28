@@ -28,6 +28,9 @@ The owner selected this direction after the initial CSS Module demonstration. Co
 - [ ] 2.4 Together: compare actual app capture against r3, explain material differences, update documentation and stop for review before interactive panel work. Do not promote screenshots to baselines.
   Agent capture/comparison for the layout-only step is recorded under r3/verification/layout-preview-2026-12-22; owner rendered review remains pending.
 - [ ] 2.5 Agent, after the layout checkpoint: add the separately reviewed synthetic node/configuration/output specimens; verify preview labeling, disabled future interactions, approved component appearance and containment without claiming actual execution.
+- [ ] 2.6 Owner search exercise: retain agent-reviewed Phosphor/Input/catalog/row setup, implement local query state, controlled Input and derived matching entries, and verify empty/clear behavior. The owner requested to implement search themselves; agent search code was removed on 2026-12-23. Do not silently fill their TODOs.
+- [ ] 2.7 Agent, after owner implementation: exercise initial, filtered, whitespace, no-results, literal punctuation, clear/reload and keyboard cases in installed Chrome while Playwright is deferred; verify no graph changes/external requests and containment at the three agreed viewports. Previous passing captures describe the removed agent solution, not current exercise completion.
+- [x] 2.8 Together: document actual library code/data flow, source/visual evidence and failure cases, give a practical prediction/catalog exercise and stop before node creation or further UI increments; keep owner understanding/rendered approval pending until supplied.
 
 ## 3. Local panel state and compact windows
 

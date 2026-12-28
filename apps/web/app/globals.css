@@ -11,6 +11,11 @@
   --color-node: var(--color-background-node);
   --color-input-surface: var(--color-background-input);
   --color-line: var(--color-border);
+  --color-node-trigger: var(--color-category-trigger);
+  --color-node-http: var(--color-category-http);
+  --color-node-condition: var(--color-category-conditional);
+  --color-node-transform: var(--color-category-transformation);
+  --color-node-delay: var(--color-category-delay);
   --font-sans: var(--font-family-ui);
   --font-mono: var(--font-family-mono);
   --text-ui: var(--font-size-ui);

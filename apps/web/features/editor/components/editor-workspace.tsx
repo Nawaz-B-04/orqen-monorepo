@@ -2,6 +2,7 @@ import { WorkspaceHeader } from "./workspace-header";
 import { WorkspacePlaceholder } from "./workspace-placeholder";
 import { WorkspaceStatusBar } from "./workspace-status-bar";
 import { WorkflowTitle } from "./workflow-title";
+import { NodeLibrary } from "./node-library";
 
 type EditorWorkspaceProps = {
   projectName: string;
@@ -18,12 +19,7 @@ export function EditorWorkspace({ projectName }: EditorWorkspaceProps) {
         aria-label="Workflow editor layout preview"
         className="grid min-h-0 min-w-0 content-start workspace:grid-cols-[var(--width-library)_minmax(0,1fr)_var(--width-inspector)] workspace:grid-rows-[minmax(0,1fr)_var(--height-execution)] workspace:content-stretch"
       >
-        <WorkspacePlaceholder
-          id="node-library"
-          title="Node library"
-          description="Layout placeholder. Node categories will appear here."
-          className="h-44 border-b border-line workspace:col-start-1 workspace:row-start-1 workspace:row-span-2 workspace:h-auto workspace:border-r workspace:border-b-0"
-        />
+        <NodeLibrary />
         <WorkspacePlaceholder
           id="workflow-canvas"
           title="Workflow canvas"

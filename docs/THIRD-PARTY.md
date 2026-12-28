@@ -11,7 +11,18 @@ Source reviewed for the Tailwind header migration:
 
 Retained the native button branch, CVA typed variants, class composition and data-slot pattern. Adapted classes and defaults to Orqen's primary/secondary API, 32px controls, 12px labels and approved focus/disabled behavior. Unused variants, sizes, asChild/Slot and their Radix dependency are not included. This is an owned adaptation of the reviewed source, not a full shadcn starter or automatic synchronization. Future complex primitives need their own source/dependency review. Runtime package licenses remain in their installed distributions/lockfile; this notice covers the adopted component source.
 
-### MIT License
+## shadcn/ui Input
+
+- Reviewed registry: https://ui.shadcn.com/r/styles/new-york-v4/input.json
+- Registry SHA-256: b1fffa12ba72ce30a291749012b47235eda110648b8106725ced22b5b31c8f1b
+- Local adaptation: apps/web/components/ui/input.tsx, node-library increment on 2026-12-23.
+- Reuses the MIT license below. Retains native input props, data-slot and cn composition. Fits Orqen's 32px controls, colors, typography and focus/disabled states; unused default-theme/file/error styling is omitted. No CLI, registry scripts or additional Input dependency was installed. Native query strings are accepted literally; validation/error-form behavior is not claimed.
+
+## Phosphor icons
+
+@phosphor-icons/react 2.1.10 is installed under MIT; its package distribution retains the license. Explicit CSR imports are used within the library's client boundary. Declared React/React DOM >=16.8 and Node >=10 ranges include the installed versions. Only search and five catalog icons are used; no root provider, icon CDN or whole UI theme is added.
+
+### MIT License (adopted shadcn source)
 
 Copyright (c) 2023 shadcn
 

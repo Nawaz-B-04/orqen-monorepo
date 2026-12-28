@@ -5,6 +5,44 @@ Provide a guest-accessible workspace for understanding the editor layout and ins
 
 ## ADDED Requirements
 
+### Requirement: Searchable preview node library
+The guest SHALL see Manual trigger, HTTP Request, Condition, Transform and Delay in a labeled preview library. Search SHALL match titles, descriptions and categories using a trimmed, case-insensitive literal query. Searching SHALL NOT add or change workflow nodes.
+
+#### Scenario: Initial library contents
+- **WHEN** the guest opens the editor
+- **THEN** all five catalog entries appear with their category and description
+- **AND** a visible explanation identifies node creation as unavailable
+
+#### Scenario: Match a title without case or surrounding-space sensitivity
+- **WHEN** the guest searches for ` HTTP `
+- **THEN** only HTTP Request remains visible
+- **AND** canvas, inspector and output content remain unchanged
+
+#### Scenario: Match descriptive or category text
+- **WHEN** the guest searches for `branch`
+- **THEN** Condition remains visible
+- **WHEN** the guest replaces the query with `utilities`
+- **THEN** Delay remains visible
+
+#### Scenario: Empty and cleared queries
+- **WHEN** the query is empty or contains only whitespace
+- **THEN** all five entries remain visible
+- **WHEN** the guest clears an active search or reloads the page
+- **THEN** all five entries appear again without persisted search state
+
+#### Scenario: No literal matches
+- **WHEN** the guest enters an unmatched query, including literal punctuation such as `[.*]`
+- **THEN** a clear no-results message and search guidance appear
+- **AND** no network request, regular-expression evaluation or graph mutation occurs
+
+### Requirement: Accessible local library search
+The search SHALL have an accessible label, controlled text value and visible keyboard focus. Updated result counts SHALL be announced politely. Preview rows SHALL remain readable list content without fake add/drag behavior.
+
+#### Scenario: Search by keyboard
+- **WHEN** the guest tabs to Search nodes and types a query
+- **THEN** filtering updates without form submission or navigation
+- **AND** focus remains on the search field and the result count is available to assistive technology
+
 ### Requirement: Guest workspace entry
 The root route SHALL open the workspace without authentication, with a toolbar, node library, canvas region, configuration inspector, execution panel and status bar.
 
@@ -73,7 +111,7 @@ Active panel controls SHALL expose accessible names, visible focus and accurate 
 The workspace SHALL adapt to narrower viewports without horizontal page overflow. Hidden panels SHALL remain reachable through visible toggles; no separate mobile graph-editing experience is required.
 
 #### Scenario: Stacked layout-only placeholders
-- **GIVEN** the layout-only preview has not introduced panel-switching controls
+- **GIVEN** the workspace preview has not introduced panel-switching controls
 - **WHEN** the viewport is narrower than 1200px
 - **THEN** all placeholder regions appear in one column and remain reachable by vertical scrolling
 - **AND** technical content scrolls within its region without widening the page
