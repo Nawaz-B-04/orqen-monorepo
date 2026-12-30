@@ -27,12 +27,19 @@ The owner selected this direction after the initial CSS Module demonstration. Co
 - [ ] 2.3 Agent: add meaningful Playwright checks and captures for guest entry, disabled future actions, local fonts and region containment using approved tooling; verify no workflow execution, export, storage or authentication is introduced.
 - [ ] 2.4 Together: compare actual app capture against r3, explain material differences, update documentation and stop for review before interactive panel work. Do not promote screenshots to baselines.
   Agent capture/comparison for the layout-only step is recorded under r3/verification/layout-preview-2026-12-22; owner rendered review remains pending.
-- [ ] 2.5 Agent, after the layout checkpoint: add the separately reviewed synthetic node/configuration/output specimens; verify preview labeling, disabled future interactions, approved component appearance and containment without claiming actual execution.
+- [x] 2.5a Agent: implement the approved read-only four-node/three-edge React Flow canvas only; pin the compatible dependency, reuse r3 tokens/icons, preserve owner title/search and disable graph editing/execution. Verify lint/types/build, fixture integrity, browser viewport controls/read-only behavior and three-viewport containment; save actual captures with differences and no baseline claim.
+- [ ] 2.5b Together: document the canvas data flow, dependency/license, actual verification and learning checkpoint; stop for owner rendered review/answer before further specimens or graph editing.
+- [ ] 2.5c Agent, after separate approval: add configuration/output specimens and verify honest preview labeling and containment without claiming execution.
 - [ ] 2.6 Owner search exercise: retain agent-reviewed Phosphor/Input/catalog/row setup, implement local query state, controlled Input and derived matching entries, and verify empty/clear behavior. The owner requested to implement search themselves; agent search code was removed on 2026-12-23. Do not silently fill their TODOs.
 - [ ] 2.7 Agent, after owner implementation: exercise initial, filtered, whitespace, no-results, literal punctuation, clear/reload and keyboard cases in installed Chrome while Playwright is deferred; verify no graph changes/external requests and containment at the three agreed viewports. Previous passing captures describe the removed agent solution, not current exercise completion.
 - [x] 2.8 Together: document actual library code/data flow, source/visual evidence and failure cases, give a practical prediction/catalog exercise and stop before node creation or further UI increments; keep owner understanding/rendered approval pending until supplied.
 
-## 3. Local panel state and compact windows
+### Owner-approved dragging learning follow-up (2026-12-29)
+- [x] 2.9a Owner: in WorkflowCanvas import useState, initialize typed local nodes from PREVIEW_NODES and pass current nodes to ReactFlow. Agent reviews the attempt; leave dragging disabled until the handler step. Do not substitute an agent-written solution.
+- [x] 2.9b Owner, with hints/review: write the typed position-change callback using the latest node state, wire the exact onNodesChange prop, enable dragging and update truthful preview copy. Keep graph structure/configuration/edges fixed; useCallback is optional after the basic data flow is understood.
+- [x] 2.9c Agent/together after owner implementation: verify pointer dragging changes only positions, edges follow, fixture IDs/data stay intact, reload resets, no backend/storage/execution is introduced and compact scroll/search/viewport controls remain usable. Run lint/types/build and actual browser checks/captures; document owner learning and rendered review separately, then stop.
+
+## 3. Local panel state and compact windows (separate later approval)
 
 - [ ] 3.1 Agent: explain the server/client boundary and state ownership, demonstrate one panel toggle, and verify an accessible label, keyboard activation, expanded state and focus restoration.
 - [ ] 3.2 Owner: implement execution-panel collapse/reopen using the pattern; verify unrelated panel state and specimen content remain unchanged, and record practice evidence or explicit delegation.

@@ -4,6 +4,8 @@
 The owner has approved Precision Workspace r3 and the application now has a guest workspace frame. Incremental library/content and interaction work makes that frame useful while teaching composition and state ownership before graph mechanics.
 
 ## What Changes
+- Approved next learning increment (2026-12-29, not implemented): owner writes local node state and a position-change handler, then enables dragging existing sample nodes. Fixed edges follow their handles; refresh resets positions. No adding/deleting/connecting/configuring/saving/executing. This explicitly extends the earlier read-only graph scope only for position editing; use existing dependencies and approved node appearance.
+- Current approved increment (2026-12-28): replace only the canvas placeholder with four read-only sample nodes and three directional edges using pinned React Flow. Permit viewport pan/zoom/fit, without node editing, execution, persistence or inspector/output implementation. Preserve the owner's title-only library search and Workflow Project 1 title.
 - Phase 1: replace the root starter view with a guest workspace shell using the approved r3 design, preserving page → feature container → components.
 - Render toolbar, flat categorized library, canvas area, inspector, execution dock and status bar. Use explicitly labeled sample graph/configuration/output as a visual specimen, not a running engine.
 - Add accessible panel toggles and execution collapse/expand; constrain scrolling and form widths. Keep narrow-window access usable without new mobile mockups or full mobile graph editing.

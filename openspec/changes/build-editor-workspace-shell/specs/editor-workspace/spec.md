@@ -6,7 +6,7 @@ Provide a guest-accessible workspace for understanding the editor layout and ins
 ## ADDED Requirements
 
 ### Requirement: Searchable preview node library
-The guest SHALL see Manual trigger, HTTP Request, Condition, Transform and Delay in a labeled preview library. Search SHALL match titles, descriptions and categories using a trimmed, case-insensitive literal query. Searching SHALL NOT add or change workflow nodes.
+The guest SHALL see Manual trigger, HTTP Request, Condition, Transform and Delay in a labeled preview library. Search SHALL match titles using a trimmed, case-insensitive literal query, following the owner's chosen scope. Searching SHALL NOT add or change workflow nodes.
 
 #### Scenario: Initial library contents
 - **WHEN** the guest opens the editor
@@ -18,11 +18,32 @@ The guest SHALL see Manual trigger, HTTP Request, Condition, Transform and Delay
 - **THEN** only HTTP Request remains visible
 - **AND** canvas, inspector and output content remain unchanged
 
-#### Scenario: Match descriptive or category text
-- **WHEN** the guest searches for `branch`
-- **THEN** Condition remains visible
-- **WHEN** the guest replaces the query with `utilities`
-- **THEN** Delay remains visible
+#### Scenario: Description-only text is outside current search scope
+- **WHEN** the guest searches for `branch`, which occurs only in descriptive text
+- **THEN** no title matches and the no-results presentation appears
+
+### Requirement: Read-only sample workflow canvas
+The canvas SHALL show four unexecuted sample nodes and three directional edges. Viewport navigation SHALL NOT edit the graph. Local position editing below supersedes the historical movement restriction; the separately approved node-inspection capability supersedes the no-selection and inspector-placeholder restrictions. Node/connection creation, deletion, reconnection and execution remain unavailable.
+
+#### Scenario: View sample connections
+- **GIVEN** a guest opens the editor
+- **WHEN** the canvas finishes rendering
+- **THEN** Manual trigger connects to Fetch profile, then Pick fields, then Is active?
+- **AND** node types, technical summaries and preview/not-run labeling are readable
+- **AND** output remains an explicitly labeled placeholder; inspector guidance or read-only node details follow the node-inspection capability after its approved increment
+
+#### Scenario: Navigate without editing
+- **GIVEN** the sample is visible
+- **WHEN** the guest pans, zooms with the controls or fits the view
+- **THEN** only the viewport changes and all four instance IDs/positions and three connections remain unchanged
+- **WHEN** the guest attempts connection editing or Delete
+- **THEN** no node or connection is changed, added or removed and no execution request occurs
+
+#### Scenario: Fit in a compact stacked workspace
+- **GIVEN** a 1024x768 or 390x844 viewport with stacked panels
+- **WHEN** the guest views or fits the sample canvas
+- **THEN** the diagram and labeled viewport controls stay contained within the canvas
+- **AND** normal vertical page scrolling remains available
 
 #### Scenario: Empty and cleared queries
 - **WHEN** the query is empty or contains only whitespace
@@ -34,6 +55,26 @@ The guest SHALL see Manual trigger, HTTP Request, Condition, Transform and Delay
 - **WHEN** the guest enters an unmatched query, including literal punctuation such as `[.*]`
 - **THEN** a clear no-results message and search guidance appear
 - **AND** no network request, regular-expression evaluation or graph mutation occurs
+
+### Requirement: Local sample node position editing
+After the owner-written dragging increment, the guest SHALL be able to move existing sample nodes by desktop pointer dragging. Moving a node SHALL preserve its identity/configuration and graph connections. Node additions, deletion, connection editing, configuration and execution remain unavailable.
+
+#### Scenario: Move one node
+- **GIVEN** the owner-written position-editing increment is implemented and the sample is loaded
+- **WHEN** the guest drags Fetch profile to a different canvas position
+- **THEN** only that instance's position changes and its connected edges follow its handles
+- **AND** the four instance IDs, node configuration, three edge endpoints and other node positions remain unchanged
+
+#### Scenario: Reset unsaved positions
+- **GIVEN** the guest has moved a sample node
+- **WHEN** the page is reloaded
+- **THEN** original sample positions return with no saved-workflow claim, login requirement or backend request
+
+#### Scenario: Viewport navigation after movement
+- **GIVEN** the guest has moved a sample node
+- **WHEN** they zoom, pan, fit the view or search the library
+- **THEN** graph positions and connections remain unchanged by those actions
+- **AND** stacked compact page scrolling and containment remain available
 
 ### Requirement: Accessible local library search
 The search SHALL have an accessible label, controlled text value and visible keyboard focus. Updated result counts SHALL be announced politely. Preview rows SHALL remain readable list content without fake add/drag behavior.
@@ -76,7 +117,7 @@ The shell SHALL distinguish specimen workflow, configuration and output from rea
 - **AND** the displayed success state and duration are not represented as an actual run
 
 #### Scenario: Attempt a future action
-- **WHEN** the guest encounters Run, Export, notification delivery, undo/redo, node dragging or graph editing controls
+- **WHEN** the guest encounters Run, Export, notification delivery, undo/redo, node creation/deletion or connection editing controls
 - **THEN** unsupported actions are visibly unavailable with a nearby explanation
 - **AND** no request, download, state mutation of the specimen graph or notification occurs
 

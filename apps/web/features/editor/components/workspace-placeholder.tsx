@@ -23,8 +23,12 @@ export function WorkspacePlaceholder({
         className,
       )}
     >
-      <h2 id={`${id}-title`} className="text-ui font-semibold">{title}</h2>
-      <p className="mt-2 text-label text-muted-foreground wrap-anywhere">{description}</p>
+      <h2 id={`${id}-title`} className="text-ui font-semibold">
+        {title}
+      </h2>
+      <p className="mt-2 text-label text-muted-foreground wrap-anywhere">
+        {description}
+      </p>
     </section>
   );
 }

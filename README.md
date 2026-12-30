@@ -3,7 +3,7 @@
 A browser-first visual API workflow builder and a learning-first full-stack engineering project. Open the editor without signing in, connect nodes, execute API chains and inspect results. Later, add accounts, cloud persistence and durable automation.
 
 ## Start here
-Read AGENTS.md, then docs/PRODUCT.md, ARCHITECTURE.md, ROADMAP.md, ENGINEERING.md, DECISIONS.md and PROGRESS.md. Target architecture is mostly proposed; apps/web implements the guest frame and preview library UI. Search wiring is currently removed for the owner's independent exercise; typing does not filter yet. Canvas/output/inspector remain placeholders. Graph creation/editing, configuration, execution and panel switching remain unimplemented.
+Read AGENTS.md, then docs/PRODUCT.md, ARCHITECTURE.md, ROADMAP.md, ENGINEERING.md, DECISIONS.md and PROGRESS.md. Target architecture is mostly proposed; apps/web implements the guest frame, owner-written title search and a sample canvas with local dragging and node inspection. Click a node or use Tab then Enter/Space to inspect its existing title/type/summary; empty-canvas click or Escape clears selection. Positions and selection reset on refresh; output remains a placeholder. Graph creation/connection editing, editable configuration, execution and panel switching remain future work.
 
 ## Local development
 
@@ -22,6 +22,8 @@ npm.cmd exec --yes --package=pnpm@12.30.1 --cache .npm-cache -- pnpm dev
 ```
 
 Use the same prefix with `pnpm lint`, `pnpm typecheck`, `pnpm build` or `pnpm spec:validate`. With pnpm installed, run these directly. `pnpm start` serves the production build after `pnpm build`. Dependency installation needs registry access on a fresh machine. No environment variables, backend services or accounts are required. Optional telemetry opt-outs are `NEXT_TELEMETRY_DISABLED=1` and `OPENSPEC_TELEMETRY=0`.
+
+Formatting: `pnpm format` applies Prettier followed by ESLint spacing fixes; `pnpm lint:fix` applies only lint fixes. Check with `pnpm format:check` and `pnpm lint`. These target web source/configuration and exclude generated files, docs and approved design reference bytes. See docs/ENGINEERING.md for the hook and spacing conventions.
 
 ## Structure and learning
 

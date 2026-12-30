@@ -22,6 +22,12 @@ Retained the native button branch, CVA typed variants, class composition and dat
 
 @phosphor-icons/react 2.1.10 is installed under MIT; its package distribution retains the license. Explicit CSR imports are used within the library's client boundary. Declared React/React DOM >=16.8 and Node >=10 ranges include the installed versions. Only search and five catalog icons are used; no root provider, icon CDN or whole UI theme is added.
 
+## React Flow
+
+@xyflow/react 13.1.0 is pinned for the owner-approved read-only canvas increment (2026-12-28). Package metadata declares MIT, Node >=20 and React/React DOM/types >=18, compatible with this workspace. Its installed MIT notice credits webkid GmbH, 2019–2025. The dependency distribution retains that notice. Reviewed the installed type declarations and required stylesheet along with the official ReactFlow/Controls documentation. Import the packaged stylesheet before Orqen's scoped token overrides; no generated application code or external scripts are adopted.
+
+The package supplies diagram rendering and viewport controls, with transitive @xyflow/system, Zustand, classcat and react-compiler-runtime dependencies resolved in pnpm-lock.yaml. It does not supply workflow execution or a chosen application state store. Attribution stays visible; no React Flow Pro subscription/assets are used. Official references: https://reactflow.dev/api-reference/react-flow and https://reactflow.dev/api-reference/components/controls.
+
 ### MIT License (adopted shadcn source)
 
 Copyright (c) 2023 shadcn
@@ -43,3 +49,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Formatting development tools (2026-12-30)
+
+Owner-requested code readability setup adds @stylistic/eslint-plugin 6.1.1, prettier 3.10.3 and eslint-config-prettier 10.2.0 as exact web devDependencies, all MIT according to installed package metadata. No source copied or runtime UI dependency added. Stylistic supplies only padding-line-between-statements; Prettier supplies syntax formatting; compatibility config keeps existing lint rules from fighting the formatter. Node/ESLint compatibility and optional peer metadata were inspected; no oxlint installed. pnpm package scripts were ignored during installation and its workspace policy is unchanged. Initial 6.1.2 was replaced to avoid an automatically added release-age exception. Behavior-preserving extraction/formatting evidence lives in node-inspection/r1/verification/hooks-formatting-2026-12-30. Docs: https://eslint.style/rules/padding-line-between-statements and https://prettier.io/docs/integrating-with-linters.html.

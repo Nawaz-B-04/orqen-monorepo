@@ -1,0 +1,311 @@
+{
+  "tool": "Installed Chrome via temporary Node/CDP helper; not Playwright",
+  "browser": "Chrome/159.0.8154.113",
+  "node": "v24.16.0",
+  "exceptions": 0,
+  "network": [
+    "http://127.0.0.1:3100/",
+    "http://127.0.0.1:3100/_next/static/chunks/3s0x4e5q1twzo.css",
+    "http://127.0.0.1:3100/_next/static/chunks/075msxuv5xs6t.js",
+    "http://127.0.0.1:3100/_next/static/chunks/1lv9i5b7i7avm.js",
+    "http://127.0.0.1:3100/_next/static/chunks/20762upnsbkuo.js",
+    "http://127.0.0.1:3100/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+    "http://127.0.0.1:3100/_next/static/chunks/1l5sbek5w-2kb.js",
+    "http://127.0.0.1:3100/_next/static/chunks/0g8cv1qr0f06q.js",
+    "http://127.0.0.1:3100/_next/static/media/ibm-plex-sans-latin-400-normal.1xf5nwxyfigak.woff2",
+    "http://127.0.0.1:3100/_next/static/media/ibm-plex-sans-latin-600-normal.2ovda_azncp9b.woff2",
+    "http://127.0.0.1:3100/_next/static/media/ibm-plex-sans-latin-500-normal.2i4a1iuj6lbvw.woff2",
+    "http://127.0.0.1:3100/_next/static/media/ibm-plex-mono-latin-400-normal.214ia-gzzus7d.woff2",
+    "http://127.0.0.1:3100/favicon.ico"
+  ],
+  "evidence": [
+    {
+      "width": 1440,
+      "height": 900,
+      "bodyWidth": 1440,
+      "canvas": {
+        "x": 192,
+        "y": 76,
+        "width": 928,
+        "height": 580
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "bounds": {
+            "x": 400,
+            "y": 220.5,
+            "width": 224,
+            "height": 115
+          },
+          "font": "\"IBM Plex Sans\", Arial, sans-serif",
+          "radius": "6px"
+        },
+        {
+          "id": "fetch-profile",
+          "bounds": {
+            "x": 688,
+            "y": 220.5,
+            "width": 224,
+            "height": 115
+          },
+          "font": "\"IBM Plex Sans\", Arial, sans-serif",
+          "radius": "6px"
+        },
+        {
+          "id": "pick-fields",
+          "bounds": {
+            "x": 688,
+            "y": 396.5,
+            "width": 224,
+            "height": 115
+          },
+          "font": "\"IBM Plex Sans\", Arial, sans-serif",
+          "radius": "6px"
+        },
+        {
+          "id": "is-active",
+          "bounds": {
+            "x": 400,
+            "y": 396.5,
+            "width": 224,
+            "height": 115
+          },
+          "font": "\"IBM Plex Sans\", Arial, sans-serif",
+          "radius": "6px"
+        }
+      ],
+      "edges": 3,
+      "controls": [
+        {
+          "label": "Zoom In",
+          "bounds": {
+            "x": 1023,
+            "y": 623,
+            "width": 32,
+            "height": 32
+          }
+        },
+        {
+          "label": "Zoom Out",
+          "bounds": {
+            "x": 1055,
+            "y": 623,
+            "width": 32,
+            "height": 32
+          }
+        },
+        {
+          "label": "Fit View",
+          "bounds": {
+            "x": 1087,
+            "y": 623,
+            "width": 32,
+            "height": 32
+          }
+        }
+      ],
+      "background": "rgb(19, 20, 21)",
+      "notRun": true,
+      "attribution": true,
+      "title": true,
+      "viewport": "translate(208px, 144.5px) scale(1)",
+      "readOnlyAndViewportChecks": true,
+      "titleSearchPreserved": true,
+      "capture": "desktop.png",
+      "captureHeight": 900
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "bodyWidth": 1009,
+      "canvas": {
+        "x": 0,
+        "y": 524,
+        "width": 1009,
+        "height": 320
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "bounds": {
+            "x": 329.4347229003906,
+            "y": 588,
+            "width": 153.18212890625,
+            "height": 78.642578125
+          },
+          "font": "\"IBM Plex Sans\", Arial, sans-serif",
+          "radius": "6px"
+        },
+        {
+          "id": "fetch-profile",
+          "bounds": {
+            "x": 526.3831787109375,
+            "y": 588,
+            "width": 153.18212890625,
+            "height": 78.642578125
+          },
+          "font": "\"IBM Plex Sans\", Arial, sans-serif",
+          "radius": "6px"
+        },
+        {
+          "id": "pick-fields",
+          "bounds": {
+            "x": 526.3831787109375,
+            "y": 708.357421875,
+            "width": 153.18212890625,
+            "height": 78.642578125
+          },
+          "font": "\"IBM Plex Sans\", Arial, sans-serif",
+          "radius": "6px"
+        },
+        {
+          "id": "is-active",
+          "bounds": {
+            "x": 329.4347229003906,
+            "y": 708.357421875,
+            "width": 153.18212890625,
+            "height": 78.642578125
+          },
+          "font": "\"IBM Plex Sans\", Arial, sans-serif",
+          "radius": "6px"
+        }
+      ],
+      "edges": 3,
+      "controls": [
+        {
+          "label": "Zoom In",
+          "bounds": {
+            "x": 912,
+            "y": 810,
+            "width": 32,
+            "height": 32
+          }
+        },
+        {
+          "label": "Zoom Out",
+          "bounds": {
+            "x": 944,
+            "y": 810,
+            "width": 32,
+            "height": 32
+          }
+        },
+        {
+          "label": "Fit View",
+          "bounds": {
+            "x": 976,
+            "y": 810,
+            "width": 32,
+            "height": 32
+          }
+        }
+      ],
+      "background": "rgb(19, 20, 21)",
+      "notRun": true,
+      "attribution": true,
+      "title": true,
+      "viewport": "translate(329.435px, 64px) scale(0.683849)",
+      "titleSearchPreserved": true,
+      "capture": "compact-fullpage.png",
+      "captureHeight": 1296,
+      "wheelScrollAvailable": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "bodyWidth": 375,
+      "canvas": {
+        "x": 0,
+        "y": 573,
+        "width": 375,
+        "height": 320
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "bounds": {
+            "x": 24,
+            "y": 639.5732421875,
+            "width": 143.0625,
+            "height": 73.447265625
+          },
+          "font": "\"IBM Plex Sans\", Arial, sans-serif",
+          "radius": "6px"
+        },
+        {
+          "id": "fetch-profile",
+          "bounds": {
+            "x": 207.9375,
+            "y": 639.5732421875,
+            "width": 143.0625,
+            "height": 73.447265625
+          },
+          "font": "\"IBM Plex Sans\", Arial, sans-serif",
+          "radius": "6px"
+        },
+        {
+          "id": "pick-fields",
+          "bounds": {
+            "x": 207.9375,
+            "y": 751.9794921875,
+            "width": 143.0625,
+            "height": 73.447265625
+          },
+          "font": "\"IBM Plex Sans\", Arial, sans-serif",
+          "radius": "6px"
+        },
+        {
+          "id": "is-active",
+          "bounds": {
+            "x": 24,
+            "y": 751.9794921875,
+            "width": 143.0625,
+            "height": 73.447265625
+          },
+          "font": "\"IBM Plex Sans\", Arial, sans-serif",
+          "radius": "6px"
+        }
+      ],
+      "edges": 3,
+      "controls": [
+        {
+          "label": "Zoom In",
+          "bounds": {
+            "x": 278,
+            "y": 859,
+            "width": 32,
+            "height": 32
+          }
+        },
+        {
+          "label": "Zoom Out",
+          "bounds": {
+            "x": 310,
+            "y": 859,
+            "width": 32,
+            "height": 32
+          }
+        },
+        {
+          "label": "Fit View",
+          "bounds": {
+            "x": 342,
+            "y": 859,
+            "width": 32,
+            "height": 32
+          }
+        }
+      ],
+      "background": "rgb(19, 20, 21)",
+      "notRun": true,
+      "attribution": true,
+      "title": true,
+      "viewport": "translate(24px, 66.5732px) scale(0.638672)",
+      "titleSearchPreserved": true,
+      "capture": "narrow-fullpage.png",
+      "captureHeight": 1345,
+      "wheelScrollAvailable": true
+    }
+  ]
+}

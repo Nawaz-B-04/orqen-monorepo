@@ -49,10 +49,62 @@ body {
   font-size: var(--font-size-ui);
   line-height: var(--line-height-ui);
 }
-code, pre, kbd { font-family: var(--font-family-mono); }
+code,
+pre,
+kbd {
+  font-family: var(--font-family-mono);
+}
 
-.canvas-dot-grid {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='.7' fill='%2335383B' fill-opacity='.65'/%3E%3C/svg%3E");
-  background-size: var(--canvas-grid-pitch) var(--canvas-grid-pitch);
-  background-repeat: repeat;
+.orqen-flow {
+  color-scheme: dark;
+  --xy-background-color: var(--color-background-canvas);
+  --xy-edge-stroke: var(--color-text-secondary);
+  --xy-edge-stroke-width: 1.5;
+  --xy-handle-background-color: var(--color-background-node);
+  --xy-handle-border-color: var(--color-text-secondary);
+  --xy-controls-button-background-color: var(--color-background-panel);
+  --xy-controls-button-background-color-hover: var(--color-background-node);
+  --xy-controls-button-color: var(--color-text-primary);
+  --xy-controls-button-color-hover: var(--color-text-primary);
+  --xy-controls-button-border-color: var(--color-border);
+  --xy-controls-box-shadow: none;
+  --xy-attribution-background-color: var(--color-background-canvas);
+}
+
+.orqen-flow .react-flow__handle {
+  width: 8px;
+  height: 8px;
+  border-width: 1.5px;
+}
+
+.orqen-flow .react-flow__node:focus-visible {
+  outline: none;
+}
+
+.orqen-flow .react-flow__node:focus-visible .workflow-preview-node {
+  outline: var(--focus-ring-width) solid var(--color-accent);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.orqen-flow .react-flow__controls {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+.orqen-flow .react-flow__controls-button {
+  width: var(--height-control);
+  height: var(--height-control);
+}
+
+.orqen-flow .react-flow__controls-button:focus-visible,
+.orqen-flow .react-flow__attribution a:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-accent);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.orqen-flow .react-flow__attribution {
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-secondary);
+  color: var(--color-text-secondary);
 }

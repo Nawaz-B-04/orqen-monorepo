@@ -9,6 +9,9 @@
     "build": "pnpm --filter @orqen/web build",
     "start": "pnpm --filter @orqen/web start",
     "lint": "pnpm --filter @orqen/web lint",
+    "lint:fix": "pnpm --filter @orqen/web lint:fix",
+    "format": "pnpm --filter @orqen/web format",
+    "format:check": "pnpm --filter @orqen/web format:check",
     "typecheck": "pnpm --filter @orqen/web typecheck",
     "spec:validate": "openspec validate --all --strict",
     "spec": "openspec"

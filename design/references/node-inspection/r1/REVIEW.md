@@ -1,0 +1,13 @@
+# Node inspection — approved state addendum r1
+
+This local static design board fills the reference gaps recorded in inspect-selected-preview-node. It was authored locally from approved Precision Workspace r3 intent and the existing app token contract. No Stitch call, repository upload, dependency install or application edit was performed.
+
+Open states.html or review states-1440x900.png. The four columns show empty, selected, keyboard-focused but unselected, and selected plus focused. The extra focus-only column makes the existing distinction between focus and selection explicit; it is not a new feature scope.
+
+The inspector specimens are 320px wide. Node specimens are 224px wide and retain the current truthful preview/not-run footer. Node selection is a mint border. Focus is a 2px mint outline with 2px offset, matching existing focus token values. Empty guidance replaces previous details without hiding the region. Selected content consists only of the existing title/type plus Summary and an honest read-only/not-run label. Forms, request configuration and inspector actions are deliberately absent from this increment.
+
+The board is a state reference, not a full editor mockup or application capture. Its local HTML uses no scripts or external assets; existing locally installed fonts and token CSS are referenced by relative paths. The rendered PNG preserves the visual record independently of those development paths. Compact application behavior retains the existing stacked layout; this board does not approve new compact navigation or mobile graph editing. Actual application rendering, keyboard behavior and responsive checks remain future implementation verification.
+
+Approved parent: ../../precision-workspace/r3/approval.md and desktop-1440x900.png. Parent approval covers the existing desktop direction. The owner subsequently approved this exact state board on 2026-12-29; see approval.md for the evidence and manifest.json for local provenance, hashes and capture metadata. The original board/source draft labels are preserved to keep the reviewed bytes unchanged. Actual app captures in verification/2026-12-29 await rendered review separately.
+
+Capture result: installed Chrome 159.0.8154.113 headless CLI exited 0 and wrote the 1440x900 PNG (73,153 bytes) on 2026-12-29. Two sandboxed attempts failed before producing a screenshot; the separate-profile capture succeeded with approved elevated process execution. The PNG dimensions were checked from its header, all four columns were visually inspected, and the r3 parent screenshot hash remains unchanged. This establishes the reference render only. No app tests or actual keyboard interaction checks ran.

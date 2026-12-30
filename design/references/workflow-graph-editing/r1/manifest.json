@@ -1,0 +1,56 @@
+﻿{
+    "referenceId":  "workflow-graph-editing-r1",
+    "status":  "approved-state-reference",
+    "createdDate":  "2026-12-30",
+    "provenance":  "Locally authored inert state addendum from approved r3/node-inspection-r1 contracts; no remote generation or repository upload",
+    "parents":  [
+                    "precision-workspace-r3",
+                    "node-inspection-r1"
+                ],
+    "source":  {
+                   "sha256":  "99f4e95d83c1f82a2298843bef6114a0448360d808ebb74c46b2598bca040ebc",
+                   "path":  "states.html"
+               },
+    "screenshot":  {
+                       "path":  "states-1440x900.png",
+                       "sha256":  "825d9b7f2217e824dc6c613af0b845213d5af227e154921c6498e2d6a57f2773",
+                       "width":  1440,
+                       "height":  900
+                   },
+    "viewport":  {
+                     "deviceScaleFactor":  1,
+                     "width":  1440,
+                     "height":  900,
+                     "theme":  "dark"
+                 },
+    "route":  "Local file states.html, not an application route",
+    "states":  [
+                   "library-add-and-keyboard-focus",
+                   "connected-instances-and-selected-edge",
+                   "rejected-cycle-feedback",
+                   "node-deletion-action-and-empty-canvas"
+               ],
+    "contracts":  {
+                      "library":  "192px specimen",
+                      "tokens":  "../../../../apps/web/styles/tokens.css",
+                      "inspector":  "320px specimen",
+                      "nodes":  "224px with existing fonts/surfaces/preview labels"
+                  },
+    "capture":  {
+                    "browser":  "Installed Chrome 159.0.8154.113",
+                    "method":  "Headless CLI, isolated profile, virtual time 2000ms",
+                    "exitCode":  0,
+                    "bytes":  91884
+                },
+    "approval":  {
+                     "record":  "approval.md",
+                     "status":  "owner-approved-to-begin-guided-milestone-2026-12-30",
+                     "screenshotBaselineApproved":  false
+                 },
+    "limitations":  [
+                        "State excerpts, not a full editor mockup",
+                        "Selected-edge inspector shown as content excerpt",
+                        "Existing compact stacking preserved; future app captures at all three sizes required",
+                        "Static states do not prove add/connect/delete behavior"
+                    ]
+}

@@ -1,4 +1,5 @@
-export type LibraryNodeType = "manual-trigger" | "http-request" | "condition" | "transform" | "delay";
+export type LibraryNodeType =
+  "manual-trigger" | "http-request" | "condition" | "transform" | "delay";
 
 // Catalog definitions describe available types, not created workflow nodes.
 export type NodeLibraryDefinition = {

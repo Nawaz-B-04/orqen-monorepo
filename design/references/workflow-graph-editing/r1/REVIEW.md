@@ -1,0 +1,11 @@
+# Workflow graph editing r1 — draft state review
+
+Approval update (2026-12-30): the owner authorized beginning the guided milestone after the linked plan/state approval request and weather/runner explanations. See approval.md for exact evidence and scope. Original draft labels/bytes remain preserved; this is state-reference approval only, not implemented behavior, a final rendered review or baseline adoption.
+
+This is a local, script-free design board for the proposed build-local-workflow-graph milestone. It extends existing approved r3/node-inspection-r1 intent and does not replace the full desktop layout. No Stitch request, remote write, repository upload or new design dependency occurred. Current owner approval is pending; see approval.md and exact hashes/provenance in manifest.json.
+
+states-1440x900.png shows library activation/focus, two separately created HTTP instances with a selected connection, a rejected cyclic link leaving the graph unchanged, explicit deletion actions and empty-canvas guidance. The connection inspector is presented as a content excerpt below the graph specimen; the last card places two state excerpts side by side, not a proposed simultaneous app layout. Existing 224px nodes, 192px library, 320px inspector, fonts, surfaces, mint selection/focus and secondary buttons are reused. No new red/error token, toast primitive or modal is proposed. Default new request metadata remains unconfigured/not-run.
+
+Capture: installed Chrome 159.0.8154.113 headless CLI, isolated profile, 1440x900 at device scale 1, exit 0, PNG 91,884 bytes. PNG dimensions were checked and the whole board visually inspected; no state/notes are clipped. This proves only the draft reference render. No application create/connect/delete code, tests or approved screenshot baseline exists for these future states.
+
+Required review: approve the behavior proposal plus this exact state set as one milestone before code. Implement in small teachable steps, then review the completed journey in the real app at 1440x900/1024x768/390x844 under the standing Playwright deferral. Existing compact stacking is retained, with no new mobile navigation or touch-editing contract. The graph proposal design records structural connection/deletion rules and their limits separately from visual intent.

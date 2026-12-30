@@ -1,0 +1,58 @@
+﻿{
+    "referenceId":  "node-inspection-r1",
+    "status":  "approved-state-reference",
+    "createdDate":  "2026-12-29",
+    "parentReference":  "precision-workspace-r3",
+    "parentScreenshotSha256":  "792044014dab7f521d1c8fb14cb0821a7b522e3dc6f4cf38aa8da4fd5e1b9bf0",
+    "provenance":  "Locally authored inert HTML state addendum using approved r3 intent and existing Orqen tokens/fonts. No remote service or generated third-party code.",
+    "source":  {
+                   "sha256":  "89f88eba2a5985d977d35baf80f0b34e4e1f58354f66435a3c38197f13dfc924",
+                   "path":  "states.html"
+               },
+    "screenshot":  {
+                       "path":  "states-1440x900.png",
+                       "sha256":  "f9c8b975a20040a524a7b71675b8058087e8cee11b64420b20b9a0534666d39b",
+                       "width":  1440,
+                       "height":  900
+                   },
+    "tokenContract":  {
+                          "sha256":  "03172e55a58b8faee43c2739bdc52aa9bfe8b087c8419608b87067b68177ad74",
+                          "path":  "../../../../apps/web/styles/tokens.css"
+                      },
+    "fonts":  [
+                  "IBM Plex Sans 400/500/600",
+                  "IBM Plex Mono 400"
+              ],
+    "states":  [
+                   "empty",
+                   "selected",
+                   "keyboard-focus-only",
+                   "selected-and-keyboard-focused"
+               ],
+    "viewport":  {
+                     "deviceScaleFactor":  1,
+                     "width":  1440,
+                     "height":  900,
+                     "theme":  "dark"
+                 },
+    "route":  "Local file states.html; design board, not application route",
+    "capture":  {
+                    "browser":  "Installed Google Chrome 159.0.8154.113",
+                    "method":  "Headless CLI screenshot; separate temporary profile; virtual-time-budget 2000ms",
+                    "note":  "Sandboxed renderer crashed before capture; successful capture used approved elevated process execution. No Playwright or app behavior verification.",
+                    "exitCode":  0,
+                    "screenshotBytes":  73153
+                },
+    "review":  {
+                   "record":  "approval.md",
+                   "status":  "owner-approved-reference-2026-12-29",
+                   "screenshotBaselineApproved":  false,
+                   "notes":  "REVIEW.md"
+               },
+    "constraints":  [
+                        "320px inspector specimens; 224px nodes",
+                        "Compact app stacking unchanged; no new compact navigation reference",
+                        "Static focus styling, not a keyboard interaction test",
+                        "No changes to approved r3 source or screenshot"
+                    ]
+}
